@@ -1,0 +1,895 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      The system is: Windows - 10.0.26200 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/"
+    found: "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64_win\\compiler"
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\43500\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\43500\\AppData\\Roaming\\npm"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Antigravity\\bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      MSBuild version 17.13.19+0d9f5a35a for .NET Framework
+      Build started 2026/3/7 2:13:59.
+      
+      Project "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+      C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets(516,5): warning MSB8003: The WindowsSDKDir property is not defined. Some build tools may not be found. [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdCXX.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+      ClCompile:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.43.34808\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.43.34808\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+      LINK : fatal error LNK1181: 无法打开输入文件“kernel32.lib” [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+      Done Building Project "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets) -- FAILED.
+      
+      Build FAILED.
+      
+      "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default target) (1) ->
+      (PrepareForBuild target) -> 
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets(516,5): warning MSB8003: The WindowsSDKDir property is not defined. Some build tools may not be found. [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+      
+      
+      "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default target) (1) ->
+      (Link target) -> 
+        LINK : fatal error LNK1181: 无法打开输入文件“kernel32.lib” [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+      
+          1 Warning(s)
+          1 Error(s)
+      
+      Time Elapsed 00:00:02.26
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/"
+    found: "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64_win\\compiler"
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\43500\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\43500\\AppData\\Roaming\\npm"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Antigravity\\bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      MSBuild version 17.13.19+0d9f5a35a for .NET Framework
+      Build started 2026/3/7 2:14:02.
+      
+      Project "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+      C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets(516,5): warning MSB8003: The WindowsSDKDir property is not defined. Some build tools may not be found. [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdCXX.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+      ClCompile:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.43.34808\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.43.34808\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+      LINK : fatal error LNK1181: 无法打开输入文件“kernel32.lib” [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+      Done Building Project "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets) -- FAILED.
+      
+      Build FAILED.
+      
+      "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default target) (1) ->
+      (PrepareForBuild target) -> 
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets(516,5): warning MSB8003: The WindowsSDKDir property is not defined. Some build tools may not be found. [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+      
+      
+      "E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default target) (1) ->
+      (Link target) -> 
+        LINK : fatal error LNK1181: 无法打开输入文件“kernel32.lib” [E:\\ProjectStore\\Desktop_pet_PG\\build\\CMakeFiles\\4.2.3\\CompilerIdCXX\\CompilerIdCXX.vcxproj]
+      
+          1 Warning(s)
+          1 Error(s)
+      
+      Time Elapsed 00:00:00.34
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:103 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/43500/AppData/Roaming/npm/"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/"
+    searched_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/link.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/link.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/link"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/link.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/link.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/link"
+      - "C:/Windows/System32/link.com"
+      - "C:/Windows/System32/link.exe"
+      - "C:/Windows/System32/link"
+      - "C:/Windows/link.com"
+      - "C:/Windows/link.exe"
+      - "C:/Windows/link"
+      - "C:/Windows/System32/wbem/link.com"
+      - "C:/Windows/System32/wbem/link.exe"
+      - "C:/Windows/System32/wbem/link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link"
+      - "C:/Windows/System32/OpenSSH/link.com"
+      - "C:/Windows/System32/OpenSSH/link.exe"
+      - "C:/Windows/System32/OpenSSH/link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link"
+      - "C:/Program Files/Git/cmd/link.com"
+      - "C:/Program Files/Git/cmd/link.exe"
+      - "C:/Program Files/Git/cmd/link"
+      - "C:/Program Files/dotnet/link.com"
+      - "C:/Program Files/dotnet/link.exe"
+      - "C:/Program Files/dotnet/link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/link"
+      - "C:/Program Files/nodejs/link.com"
+      - "C:/Program Files/nodejs/link.exe"
+      - "C:/Program Files/nodejs/link"
+      - "C:/Program Files/CMake/bin/link.com"
+      - "C:/Program Files/CMake/bin/link.exe"
+      - "C:/Program Files/CMake/bin/link"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/link"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/link"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/link.com"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/link.exe"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/link"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/link.com"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/link"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/link"
+      - "C:/Users/43500/AppData/Roaming/npm/link.com"
+      - "C:/Users/43500/AppData/Roaming/npm/link.exe"
+      - "C:/Users/43500/AppData/Roaming/npm/link"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/link"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64_win\\compiler"
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\43500\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\43500\\AppData\\Roaming\\npm"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Antigravity\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/43500/AppData/Roaming/npm/"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/"
+    searched_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/lld-link.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/lld-link.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/lld-link"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/lld-link.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/lld-link.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/lld-link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/lld-link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/lld-link"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/lld-link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/lld-link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/lld-link"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/lld-link.com"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/lld-link.exe"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/lld-link"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/43500/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/43500/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/43500/AppData/Roaming/npm/lld-link"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/lld-link.com"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/lld-link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/lld-link"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/lld-link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/lld-link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64_win\\compiler"
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\43500\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\43500\\AppData\\Roaming\\npm"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Antigravity\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/43500/AppData/Roaming/npm/"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/"
+    searched_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/link.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/link.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/link"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/link.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/link.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/link"
+      - "C:/Windows/System32/link.com"
+      - "C:/Windows/System32/link.exe"
+      - "C:/Windows/System32/link"
+      - "C:/Windows/link.com"
+      - "C:/Windows/link.exe"
+      - "C:/Windows/link"
+      - "C:/Windows/System32/wbem/link.com"
+      - "C:/Windows/System32/wbem/link.exe"
+      - "C:/Windows/System32/wbem/link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link"
+      - "C:/Windows/System32/OpenSSH/link.com"
+      - "C:/Windows/System32/OpenSSH/link.exe"
+      - "C:/Windows/System32/OpenSSH/link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link"
+      - "C:/Program Files/Git/cmd/link.com"
+      - "C:/Program Files/Git/cmd/link.exe"
+      - "C:/Program Files/Git/cmd/link"
+      - "C:/Program Files/dotnet/link.com"
+      - "C:/Program Files/dotnet/link.exe"
+      - "C:/Program Files/dotnet/link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/link"
+      - "C:/Program Files/nodejs/link.com"
+      - "C:/Program Files/nodejs/link.exe"
+      - "C:/Program Files/nodejs/link"
+      - "C:/Program Files/CMake/bin/link.com"
+      - "C:/Program Files/CMake/bin/link.exe"
+      - "C:/Program Files/CMake/bin/link"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/link"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/link"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/link.com"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/link.exe"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/link"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/link.com"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/link"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/link"
+      - "C:/Users/43500/AppData/Roaming/npm/link.com"
+      - "C:/Users/43500/AppData/Roaming/npm/link.exe"
+      - "C:/Users/43500/AppData/Roaming/npm/link"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/link"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/link.com"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/link.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64_win\\compiler"
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\43500\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\43500\\AppData\\Roaming\\npm"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Antigravity\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_MT"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "mt"
+    candidate_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/43500/AppData/Roaming/npm/"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/"
+    searched_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/mt.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/mt.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/mt"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/mt.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/mt.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/mt"
+      - "C:/Windows/System32/mt.com"
+      - "C:/Windows/System32/mt.exe"
+      - "C:/Windows/System32/mt"
+      - "C:/Windows/mt.com"
+      - "C:/Windows/mt.exe"
+      - "C:/Windows/mt"
+      - "C:/Windows/System32/wbem/mt.com"
+      - "C:/Windows/System32/wbem/mt.exe"
+      - "C:/Windows/System32/wbem/mt"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt"
+      - "C:/Windows/System32/OpenSSH/mt.com"
+      - "C:/Windows/System32/OpenSSH/mt.exe"
+      - "C:/Windows/System32/OpenSSH/mt"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt"
+      - "C:/Program Files/Git/cmd/mt.com"
+      - "C:/Program Files/Git/cmd/mt.exe"
+      - "C:/Program Files/Git/cmd/mt"
+      - "C:/Program Files/dotnet/mt.com"
+      - "C:/Program Files/dotnet/mt.exe"
+      - "C:/Program Files/dotnet/mt"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/mt.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/mt.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/mt"
+      - "C:/Program Files/nodejs/mt.com"
+      - "C:/Program Files/nodejs/mt.exe"
+      - "C:/Program Files/nodejs/mt"
+      - "C:/Program Files/CMake/bin/mt.com"
+      - "C:/Program Files/CMake/bin/mt.exe"
+      - "C:/Program Files/CMake/bin/mt"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/mt.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/mt.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/mt"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/mt.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/mt.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/mt"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/mt"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/mt.com"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/mt.exe"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/mt"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/mt.com"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/mt.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/mt"
+      - "C:/Users/43500/AppData/Roaming/npm/mt.com"
+      - "C:/Users/43500/AppData/Roaming/npm/mt.exe"
+      - "C:/Users/43500/AppData/Roaming/npm/mt"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/mt.com"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/mt.exe"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/mt"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/mt.com"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/mt.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/mt"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64_win\\compiler"
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\43500\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\43500\\AppData\\Roaming\\npm"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Antigravity\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lib"
+    candidate_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/43500/AppData/Roaming/npm/"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/"
+    searched_directories:
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/lib.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/lib.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64_win/compiler/lib"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/lib.com"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/lib.exe"
+      - "C:/Program Files (x86)/Common Files/Intel/Shared Libraries/redist/intel64/compiler/lib"
+      - "C:/Windows/System32/lib.com"
+      - "C:/Windows/System32/lib.exe"
+      - "C:/Windows/System32/lib"
+      - "C:/Windows/lib.com"
+      - "C:/Windows/lib.exe"
+      - "C:/Windows/lib"
+      - "C:/Windows/System32/wbem/lib.com"
+      - "C:/Windows/System32/wbem/lib.exe"
+      - "C:/Windows/System32/wbem/lib"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lib.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lib.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lib"
+      - "C:/Windows/System32/OpenSSH/lib.com"
+      - "C:/Windows/System32/OpenSSH/lib.exe"
+      - "C:/Windows/System32/OpenSSH/lib"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lib.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lib.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lib"
+      - "C:/Program Files/Git/cmd/lib.com"
+      - "C:/Program Files/Git/cmd/lib.exe"
+      - "C:/Program Files/Git/cmd/lib"
+      - "C:/Program Files/dotnet/lib.com"
+      - "C:/Program Files/dotnet/lib.exe"
+      - "C:/Program Files/dotnet/lib"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lib.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lib.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lib"
+      - "C:/Program Files/nodejs/lib.com"
+      - "C:/Program Files/nodejs/lib.exe"
+      - "C:/Program Files/nodejs/lib"
+      - "C:/Program Files/CMake/bin/lib.com"
+      - "C:/Program Files/CMake/bin/lib.exe"
+      - "C:/Program Files/CMake/bin/lib"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/lib.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/lib.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/Scripts/lib"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/lib.com"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/lib.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Python/Python310/lib"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/lib.com"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/lib.exe"
+      - "C:/Users/43500/AppData/Local/Microsoft/WindowsApps/lib"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/lib.com"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/lib.exe"
+      - "C:/Users/43500/AppData/Local/GitHubDesktop/bin/lib"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/lib.com"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/lib.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Microsoft VS Code/bin/lib"
+      - "C:/Users/43500/AppData/Roaming/npm/lib.com"
+      - "C:/Users/43500/AppData/Roaming/npm/lib.exe"
+      - "C:/Users/43500/AppData/Roaming/npm/lib"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/lib.com"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/lib.exe"
+      - "C:/Users/43500/AppData/Local/Programs/cursor/resources/app/bin/lib"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/lib.com"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/lib.exe"
+      - "C:/Users/43500/AppData/Local/Programs/Antigravity/bin/lib"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64_win\\compiler"
+        - "C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\43500\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\43500\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\43500\\AppData\\Roaming\\npm"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\43500\\AppData\\Local\\Programs\\Antigravity\\bin"
+...
