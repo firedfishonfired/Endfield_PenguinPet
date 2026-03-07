@@ -24,7 +24,45 @@
 			"suffix" : ""
 		}
 	},
-	"objects" : [],
+	"objects" : 
+	[
+		{
+			"jsonFile" : "codemodel-v2-8c982d5e226cc5f8e888.json",
+			"kind" : "codemodel",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 9
+			}
+		},
+		{
+			"jsonFile" : "cache-v2-632b4d3dbf3ee961c573.json",
+			"kind" : "cache",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 0
+			}
+		},
+		{
+			"jsonFile" : "cmakeFiles-v1-0e15e544d73d51d36b2a.json",
+			"kind" : "cmakeFiles",
+			"version" : 
+			{
+				"major" : 1,
+				"minor" : 1
+			}
+		},
+		{
+			"jsonFile" : "toolchains-v1-b9d82a54af9e9f572e91.json",
+			"kind" : "toolchains",
+			"version" : 
+			{
+				"major" : 1,
+				"minor" : 0
+			}
+		}
+	],
 	"reply" : 
 	{
 		"client-vscode" : 
@@ -53,16 +91,40 @@
 				"responses" : 
 				[
 					{
-						"error" : "no buildsystem generated"
+						"jsonFile" : "cache-v2-632b4d3dbf3ee961c573.json",
+						"kind" : "cache",
+						"version" : 
+						{
+							"major" : 2,
+							"minor" : 0
+						}
 					},
 					{
-						"error" : "no buildsystem generated"
+						"jsonFile" : "codemodel-v2-8c982d5e226cc5f8e888.json",
+						"kind" : "codemodel",
+						"version" : 
+						{
+							"major" : 2,
+							"minor" : 9
+						}
 					},
 					{
-						"error" : "no buildsystem generated"
+						"jsonFile" : "toolchains-v1-b9d82a54af9e9f572e91.json",
+						"kind" : "toolchains",
+						"version" : 
+						{
+							"major" : 1,
+							"minor" : 0
+						}
 					},
 					{
-						"error" : "no buildsystem generated"
+						"jsonFile" : "cmakeFiles-v1-0e15e544d73d51d36b2a.json",
+						"kind" : "cmakeFiles",
+						"version" : 
+						{
+							"major" : 1,
+							"minor" : 1
+						}
 					}
 				]
 			}

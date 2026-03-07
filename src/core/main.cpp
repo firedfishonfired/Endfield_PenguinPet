@@ -1,6 +1,6 @@
 ﻿#include <QApplication>
 
-#include "WindowManager.h"
+#include "platform/WindowManager.h"
 
 int main(int argc, char* argv[])
 {
@@ -11,3 +11,4 @@ int main(int argc, char* argv[])
 
     return app.exec();
 }
+

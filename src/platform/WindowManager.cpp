@@ -2,7 +2,7 @@
 
 #include <Qt>
 
-#include "DragController.h"
+#include "pet/DragController.h"
 
 WindowManager::WindowManager()
     : drag_controller_(nullptr)
@@ -31,3 +31,4 @@ void WindowManager::show()
 {
     window_.show();
 }
+
