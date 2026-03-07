@@ -13,6 +13,8 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
 set(SOURCES
     src/main/main.cpp
+    src/interaction/DragController.cpp
+    src/interaction/DragController.h
     src/platform/WindowManager.cpp
     src/platform/WindowManager.h
 )
@@ -20,6 +22,7 @@ set(SOURCES
 add_executable(desktop_pet ${SOURCES})
 
 target_include_directories(desktop_pet PRIVATE
+    src/interaction
     src/platform
 )
 
