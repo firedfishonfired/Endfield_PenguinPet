@@ -1,6 +1,22 @@
-.vs/
-.vscode/
+# Build
 build/
 build_phase2/
 out/
+
+# IDE
+.vs/
+.vscode/
+
+# Executables
 *.exe
+*.dll
+*.obj
+*.pdb
+
+# Qt
+*.qmlc
+*.jsc
+
+# OS
+.DS_Store
+Thumbs.db
