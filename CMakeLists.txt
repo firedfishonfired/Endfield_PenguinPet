@@ -15,6 +15,8 @@ set(SOURCES
     src/core/main.cpp
     src/pet/DragController.cpp
     src/pet/DragController.h
+    src/pet/PetStateMachine.cpp
+    src/pet/PetStateMachine.h
     src/platform/WindowManager.cpp
     src/platform/WindowManager.h
     src/render/AnimationPlayer.cpp

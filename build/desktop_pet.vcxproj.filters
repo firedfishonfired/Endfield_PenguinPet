@@ -10,6 +10,9 @@
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\PetStateMachine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -28,6 +31,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\PetStateMachine.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.h">

@@ -289,6 +289,12 @@
 			null
 		],
 		[
+			"E:/ProjectStore/Desktop_pet_PG/src/pet/PetStateMachine.h",
+			"MU",
+			"GPBWGNB2W6/moc_PetStateMachine.cpp",
+			null
+		],
+		[
 			"E:/ProjectStore/Desktop_pet_PG/src/platform/WindowManager.h",
 			"MU",
 			"36A7VMLXJR/moc_WindowManager.cpp",
@@ -456,6 +462,11 @@
 		[ "E:/ProjectStore/Desktop_pet_PG/src/core/main.cpp", "MU", null ],
 		[
 			"E:/ProjectStore/Desktop_pet_PG/src/pet/DragController.cpp",
+			"MU",
+			null
+		],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/pet/PetStateMachine.cpp",
 			"MU",
 			null
 		],

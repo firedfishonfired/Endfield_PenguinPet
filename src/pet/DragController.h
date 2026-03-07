@@ -10,6 +10,7 @@ class DragController : public QObject
 {
 public:
     explicit DragController(QWidget* target_window);
+    bool is_dragging() const;
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;

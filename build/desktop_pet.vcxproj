@@ -456,6 +456,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\core\main.cpp" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.cpp" />
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.h" />
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\PetStateMachine.cpp" />
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\PetStateMachine.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.cpp" />
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.cpp" />

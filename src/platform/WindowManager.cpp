@@ -2,16 +2,20 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QGuiApplication>
 #include <QLabel>
+#include <QScreen>
 #include <Qt>
 
 #include "pet/DragController.h"
+#include "pet/PetStateMachine.h"
 #include "render/AnimationPlayer.h"
 
 WindowManager::WindowManager()
     : sprite_label_(nullptr),
       drag_controller_(nullptr),
-      animation_player_(nullptr)
+      animation_player_(nullptr),
+      state_machine_(nullptr)
 {
     window_.setWindowFlags(
         Qt::FramelessWindowHint |
@@ -32,6 +36,7 @@ WindowManager::WindowManager()
     drag_controller_ = new DragController(&window_);
 
     setup_idle_animation();
+    setup_behavior();
 }
 
 WindowManager::~WindowManager()
@@ -40,6 +45,12 @@ WindowManager::~WindowManager()
         animation_player_->stop();
         delete animation_player_;
         animation_player_ = nullptr;
+    }
+
+    if (state_machine_ != nullptr) {
+        state_machine_->stop();
+        delete state_machine_;
+        state_machine_ = nullptr;
     }
 
     delete drag_controller_;
@@ -69,6 +80,49 @@ void WindowManager::setup_idle_animation()
     if (animation_player_->load_frames_from_directory(assets_directory)) {
         animation_player_->start_idle_animation(150);
     }
+}
+
+void WindowManager::setup_behavior()
+{
+    state_machine_ = new PetStateMachine();
+    QObject::connect(state_machine_, &PetStateMachine::move_step, &window_, [this](const QPoint& delta) {
+        apply_walk_step(delta);
+    });
+    state_machine_->start();
+}
+
+void WindowManager::apply_walk_step(const QPoint& delta)
+{
+    if (drag_controller_ != nullptr && drag_controller_->is_dragging()) {
+        return;
+    }
+
+    QScreen* screen = QGuiApplication::primaryScreen();
+    if (screen == nullptr) {
+        window_.move(window_.pos() + delta);
+        return;
+    }
+
+    const QRect area = screen->availableGeometry();
+    QPoint next_position = window_.pos() + delta;
+
+    if (next_position.x() < area.left()) {
+        next_position.setX(area.left());
+    }
+
+    if (next_position.x() + window_.width() > area.right()) {
+        next_position.setX(area.right() - window_.width());
+    }
+
+    if (next_position.y() < area.top()) {
+        next_position.setY(area.top());
+    }
+
+    if (next_position.y() + window_.height() > area.bottom()) {
+        next_position.setY(area.bottom() - window_.height());
+    }
+
+    window_.move(next_position);
 }
 
 QString WindowManager::resolve_assets_directory() const

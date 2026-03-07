@@ -14,6 +14,11 @@ DragController::DragController(QWidget* target_window)
     }
 }
 
+bool DragController::is_dragging() const
+{
+    return is_dragging_;
+}
+
 bool DragController::eventFilter(QObject* watched, QEvent* event)
 {
     if (watched != target_window_ || target_window_ == nullptr) {
