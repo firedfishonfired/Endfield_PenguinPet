@@ -1,0 +1,6 @@
+.vs/
+.vscode/
+build/
+build_phase2/
+out/
+*.exe
