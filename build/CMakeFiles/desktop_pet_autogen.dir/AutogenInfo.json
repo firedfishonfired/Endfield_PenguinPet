@@ -283,9 +283,21 @@
 	"HEADERS" : 
 	[
 		[
+			"E:/ProjectStore/Desktop_pet_PG/src/pet/DragController.h",
+			"MU",
+			"GPBWGNB2W6/moc_DragController.cpp",
+			null
+		],
+		[
 			"E:/ProjectStore/Desktop_pet_PG/src/platform/WindowManager.h",
 			"MU",
 			"36A7VMLXJR/moc_WindowManager.cpp",
+			null
+		],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/render/AnimationPlayer.h",
+			"MU",
+			"JXX2CMMHHR/moc_AnimationPlayer.cpp",
 			null
 		]
 	],
@@ -303,6 +315,7 @@
 	"MOC_DEFINITIONS" : [],
 	"MOC_DEFINITIONS_Debug" : 
 	[
+		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
 		"QT_WIDGETS_LIB",
@@ -315,6 +328,7 @@
 	],
 	"MOC_DEFINITIONS_MinSizeRel" : 
 	[
+		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
 		"QT_NO_DEBUG",
@@ -328,6 +342,7 @@
 	],
 	"MOC_DEFINITIONS_RelWithDebInfo" : 
 	[
+		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
 		"QT_NO_DEBUG",
@@ -341,6 +356,7 @@
 	],
 	"MOC_DEFINITIONS_Release" : 
 	[
+		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
 		"QT_NO_DEBUG",
@@ -362,7 +378,7 @@
 	"MOC_INCLUDES" : [],
 	"MOC_INCLUDES_Debug" : 
 	[
-		"E:/ProjectStore/Desktop_pet_PG/src/platform",
+		"E:/ProjectStore/Desktop_pet_PG/src",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtWidgets",
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
@@ -371,7 +387,7 @@
 	],
 	"MOC_INCLUDES_MinSizeRel" : 
 	[
-		"E:/ProjectStore/Desktop_pet_PG/src/platform",
+		"E:/ProjectStore/Desktop_pet_PG/src",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtWidgets",
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
@@ -380,7 +396,7 @@
 	],
 	"MOC_INCLUDES_RelWithDebInfo" : 
 	[
-		"E:/ProjectStore/Desktop_pet_PG/src/platform",
+		"E:/ProjectStore/Desktop_pet_PG/src",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtWidgets",
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
@@ -389,7 +405,7 @@
 	],
 	"MOC_INCLUDES_Release" : 
 	[
-		"E:/ProjectStore/Desktop_pet_PG/src/platform",
+		"E:/ProjectStore/Desktop_pet_PG/src",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtWidgets",
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
@@ -437,9 +453,19 @@
 	"SETTINGS_FILE_Release" : "E:/ProjectStore/Desktop_pet_PG/build/CMakeFiles/desktop_pet_autogen.dir/AutogenUsed_Release.txt",
 	"SOURCES" : 
 	[
-		[ "E:/ProjectStore/Desktop_pet_PG/src/main/main.cpp", "MU", null ],
+		[ "E:/ProjectStore/Desktop_pet_PG/src/core/main.cpp", "MU", null ],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/pet/DragController.cpp",
+			"MU",
+			null
+		],
 		[
 			"E:/ProjectStore/Desktop_pet_PG/src/platform/WindowManager.cpp",
+			"MU",
+			null
+		],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/render/AnimationPlayer.cpp",
 			"MU",
 			null
 		]

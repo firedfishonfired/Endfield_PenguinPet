@@ -86,7 +86,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Debug;E:\ProjectStore\Desktop_pet_PG\src\platform;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Debug;E:\ProjectStore\Desktop_pet_PG\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "E:/Qt/6.10.2/msvc2022_64/include" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtCore" /external:I "E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtGui" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -109,16 +109,16 @@
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;QT_WIDGETS_LIB;QT_CORE_LIB;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;PROJECT_ROOT_DIR="E:/ProjectStore/Desktop_pet_PG";QT_WIDGETS_LIB;QT_CORE_LIB;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;QT_WIDGETS_LIB;QT_CORE_LIB;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Debug;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\";QT_WIDGETS_LIB;QT_CORE_LIB;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Debug;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Debug;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Debug;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -162,7 +162,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Release;E:\ProjectStore\Desktop_pet_PG\src\platform;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Release;E:\ProjectStore\Desktop_pet_PG\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "E:/Qt/6.10.2/msvc2022_64/include" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtCore" /external:I "E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtGui" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -184,18 +184,18 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;PROJECT_ROOT_DIR="E:/ProjectStore/Desktop_pet_PG";QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Release;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\";QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Release;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Release;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_Release;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -239,7 +239,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_MinSizeRel;E:\ProjectStore\Desktop_pet_PG\src\platform;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_MinSizeRel;E:\ProjectStore\Desktop_pet_PG\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "E:/Qt/6.10.2/msvc2022_64/include" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtCore" /external:I "E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtGui" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -261,18 +261,18 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;PROJECT_ROOT_DIR="E:/ProjectStore/Desktop_pet_PG";QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_MinSizeRel;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\";QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_MinSizeRel;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_MinSizeRel;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_MinSizeRel;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -316,7 +316,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_RelWithDebInfo;E:\ProjectStore\Desktop_pet_PG\src\platform;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_RelWithDebInfo;E:\ProjectStore\Desktop_pet_PG\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "E:/Qt/6.10.2/msvc2022_64/include" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtCore" /external:I "E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "E:/Qt/6.10.2/msvc2022_64/include/QtGui" -Zc:__cplusplus -utf-8</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -339,16 +339,16 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;PROJECT_ROOT_DIR="E:/ProjectStore/Desktop_pet_PG";QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_RelWithDebInfo;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\";QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;_WIN64;UNICODE;_UNICODE;QT_GUI_LIB;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_RelWithDebInfo;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_RelWithDebInfo;E:\ProjectStore\Desktop_pet_PG\src\platform;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\include_RelWithDebInfo;E:\ProjectStore\Desktop_pet_PG\src;E:\Qt\6.10.2\msvc2022_64\include\QtWidgets;E:\Qt\6.10.2\msvc2022_64\include;E:\Qt\6.10.2\msvc2022_64\include\QtCore;E:\Qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;E:\Qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -453,9 +453,13 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\main\main.cpp" />
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\core\main.cpp" />
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.cpp" />
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.cpp" />
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.h" />
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.cpp" />
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\mocs_compilation_Release.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>

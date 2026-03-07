@@ -17,12 +17,18 @@ set(SOURCES
     src/pet/DragController.h
     src/platform/WindowManager.cpp
     src/platform/WindowManager.h
+    src/render/AnimationPlayer.cpp
+    src/render/AnimationPlayer.h
 )
 
 add_executable(desktop_pet ${SOURCES})
 
 target_include_directories(desktop_pet PRIVATE
     src
+)
+
+target_compile_definitions(desktop_pet PRIVATE
+    PROJECT_ROOT_DIR="${CMAKE_SOURCE_DIR}"
 )
 
 target_link_libraries(desktop_pet

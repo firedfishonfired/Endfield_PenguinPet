@@ -4,10 +4,16 @@
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\mocs_compilation_Debug.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\main\main.cpp">
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\core\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\mocs_compilation_Release.cpp">
@@ -21,7 +27,13 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
