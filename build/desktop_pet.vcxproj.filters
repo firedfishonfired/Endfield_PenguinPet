@@ -16,6 +16,9 @@
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\DialogueBubbleManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -37,6 +40,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\DialogueBubbleManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.h">

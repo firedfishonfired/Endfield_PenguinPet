@@ -19,6 +19,8 @@ set(SOURCES
     src/pet/PetStateMachine.h
     src/platform/WindowManager.cpp
     src/platform/WindowManager.h
+    src/platform/DialogueBubbleManager.cpp
+    src/platform/DialogueBubbleManager.h
     src/render/AnimationPlayer.cpp
     src/render/AnimationPlayer.h
 )

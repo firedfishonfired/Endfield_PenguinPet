@@ -2,6 +2,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFile>
 #include <QGuiApplication>
 #include <QLabel>
 #include <QMenu>
@@ -9,6 +10,7 @@
 #include <Qt>
 #include <QAction>
 
+#include "platform/DialogueBubbleManager.h"
 #include "pet/DragController.h"
 #include "pet/PetStateMachine.h"
 #include "render/AnimationPlayer.h"
@@ -17,6 +19,7 @@ WindowManager::WindowManager()
     : sprite_label_(nullptr),
       drag_controller_(nullptr),
       animation_player_(nullptr),
+      dialogue_bubble_manager_(nullptr),
       state_machine_(nullptr),
       current_walk_direction_(PetStateMachine::WalkDirection::Right),
       assets_root_directory_(resolve_assets_root_directory()),
@@ -60,6 +63,7 @@ WindowManager::WindowManager()
     });
 
     setup_context_menu();
+    setup_dialogue_system();
     setup_idle_animation();
     setup_behavior();
 }
@@ -71,6 +75,9 @@ WindowManager::~WindowManager()
         delete animation_player_;
         animation_player_ = nullptr;
     }
+
+    delete dialogue_bubble_manager_;
+    dialogue_bubble_manager_ = nullptr;
 
     if (state_machine_ != nullptr) {
         state_machine_->stop();
@@ -91,11 +98,17 @@ WindowManager::~WindowManager()
 void WindowManager::show()
 {
     window_.show();
+    if (dialogue_bubble_manager_ != nullptr) {
+        dialogue_bubble_manager_->update_dialogue_bubble_position();
+    }
 }
 
 void WindowManager::on_left_click_action()
 {
     trigger_interaction_action();
+    if (dialogue_bubble_manager_ != nullptr) {
+        dialogue_bubble_manager_->trigger_click_dialogue();
+    }
 }
 
 void WindowManager::on_right_click_action(const QPoint& global_pos)
@@ -114,6 +127,10 @@ void WindowManager::trigger_interaction_action()
 
 void WindowManager::on_drag_started()
 {
+    if (dialogue_bubble_manager_ != nullptr) {
+        dialogue_bubble_manager_->set_dragging(true);
+    }
+
     if (is_click_animation_playing_) {
         return;
     }
@@ -124,6 +141,10 @@ void WindowManager::on_drag_started()
 
 void WindowManager::on_drag_ended()
 {
+    if (dialogue_bubble_manager_ != nullptr) {
+        dialogue_bubble_manager_->set_dragging(false);
+    }
+
     is_drag_animation_playing_ = false;
     if (is_click_animation_playing_) {
         return;
@@ -203,6 +224,9 @@ void WindowManager::toggle_mute()
 void WindowManager::toggle_dialog_visibility()
 {
     is_dialog_visible_ = !is_dialog_visible_;
+    if (dialogue_bubble_manager_ != nullptr) {
+        dialogue_bubble_manager_->set_enabled(is_dialog_visible_);
+    }
     refresh_context_menu_labels();
 }
 
@@ -222,6 +246,14 @@ void WindowManager::refresh_context_menu_labels()
     }
 }
 
+void WindowManager::setup_dialogue_system()
+{
+    dialogue_bubble_manager_ = new DialogueBubbleManager(&window_);
+    dialogue_bubble_manager_->set_enabled(is_dialog_visible_);
+    dialogue_bubble_manager_->set_behavior_state("idle");
+    dialogue_bubble_manager_->load_dialogue_config(resolve_dialogue_config_path());
+}
+
 void WindowManager::setup_idle_animation()
 {
     animation_player_ = new AnimationPlayer();
@@ -234,6 +266,9 @@ void WindowManager::setup_idle_animation()
         sprite_label_->setPixmap(frame);
         sprite_label_->setGeometry(0, 0, frame.width(), frame.height());
         window_.setFixedSize(frame.size());
+        if (dialogue_bubble_manager_ != nullptr) {
+            dialogue_bubble_manager_->update_dialogue_bubble_position();
+        }
     });
 
     QObject::connect(animation_player_, &AnimationPlayer::animation_finished, &window_, [this]() {
@@ -258,6 +293,9 @@ void WindowManager::setup_behavior()
     state_machine_ = new PetStateMachine();
     current_walk_direction_ = state_machine_->current_walk_direction();
     QObject::connect(state_machine_, &PetStateMachine::state_changed, &window_, [this](PetStateMachine::State state) {
+        if (dialogue_bubble_manager_ != nullptr) {
+            dialogue_bubble_manager_->set_behavior_state(state == PetStateMachine::State::Walk ? "walk" : "idle");
+        }
         play_animation_for_state(state);
     });
     QObject::connect(state_machine_, &PetStateMachine::walk_direction_changed, &window_, [this](PetStateMachine::WalkDirection direction) {
@@ -345,6 +383,9 @@ void WindowManager::apply_walk_step(const QPoint& delta)
     }
 
     window_.move(next_position);
+    if (dialogue_bubble_manager_ != nullptr) {
+        dialogue_bubble_manager_->update_dialogue_bubble_position();
+    }
 }
 
 QString WindowManager::resolve_assets_root_directory() const
@@ -366,4 +407,25 @@ QString WindowManager::resolve_assets_root_directory() const
     }
 
     return default_root;
+}
+
+QString WindowManager::resolve_dialogue_config_path() const
+{
+    const QString default_path = QString::fromUtf8(PROJECT_ROOT_DIR) + "/docs/DIALOGUE_CONFIG.md";
+    if (QFile::exists(default_path)) {
+        return default_path;
+    }
+
+    const QString app_directory = QCoreApplication::applicationDirPath();
+    const QString fallback_one = QDir::cleanPath(app_directory + "/../docs/DIALOGUE_CONFIG.md");
+    if (QFile::exists(fallback_one)) {
+        return fallback_one;
+    }
+
+    const QString fallback_two = QDir::cleanPath(app_directory + "/../../docs/DIALOGUE_CONFIG.md");
+    if (QFile::exists(fallback_two)) {
+        return fallback_two;
+    }
+
+    return default_path;
 }

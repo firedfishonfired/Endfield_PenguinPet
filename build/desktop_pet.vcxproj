@@ -460,6 +460,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\PetStateMachine.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.cpp" />
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.h" />
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\platform\DialogueBubbleManager.cpp" />
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\platform\DialogueBubbleManager.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.cpp" />
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\render\AnimationPlayer.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\mocs_compilation_Release.cpp">

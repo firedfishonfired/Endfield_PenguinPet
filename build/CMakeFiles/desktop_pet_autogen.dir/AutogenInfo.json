@@ -295,6 +295,12 @@
 			null
 		],
 		[
+			"E:/ProjectStore/Desktop_pet_PG/src/platform/DialogueBubbleManager.h",
+			"MU",
+			"36A7VMLXJR/moc_DialogueBubbleManager.cpp",
+			null
+		],
+		[
 			"E:/ProjectStore/Desktop_pet_PG/src/platform/WindowManager.h",
 			"MU",
 			"36A7VMLXJR/moc_WindowManager.cpp",
@@ -467,6 +473,11 @@
 		],
 		[
 			"E:/ProjectStore/Desktop_pet_PG/src/pet/PetStateMachine.cpp",
+			"MU",
+			null
+		],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/platform/DialogueBubbleManager.cpp",
 			"MU",
 			null
 		],

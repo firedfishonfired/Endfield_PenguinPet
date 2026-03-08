@@ -8,6 +8,7 @@
 #include "pet/PetStateMachine.h"
 
 class AnimationPlayer;
+class DialogueBubbleManager;
 class DragController;
 class QLabel;
 class QMenu;
@@ -35,16 +36,19 @@ private:
     void toggle_dialog_visibility();
     void quit_application();
     void refresh_context_menu_labels();
+    void setup_dialogue_system();
     void setup_idle_animation();
     void setup_behavior();
     void play_animation_for_state(PetStateMachine::State state);
     void apply_walk_step(const QPoint& delta);
     QString resolve_assets_root_directory() const;
+    QString resolve_dialogue_config_path() const;
 
     QWidget window_;
     QLabel* sprite_label_;
     DragController* drag_controller_;
     AnimationPlayer* animation_player_;
+    DialogueBubbleManager* dialogue_bubble_manager_;
     PetStateMachine* state_machine_;
     PetStateMachine::WalkDirection current_walk_direction_;
     QString assets_root_directory_;
