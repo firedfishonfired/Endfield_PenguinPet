@@ -19,3 +19,11 @@ Development rules
 1 Implement features phase by phase
 2 Never implement multiple phases at once
 3 Explain major changes before coding
+
+Feature development process:
+
+1 Create spec
+2 Create feature branch
+3 Implement module
+4 Add test
+5 Merge to dev

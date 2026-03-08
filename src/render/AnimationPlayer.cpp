@@ -5,7 +5,8 @@
 
 AnimationPlayer::AnimationPlayer(QObject* parent)
     : QObject(parent),
-      current_frame_index_(0)
+      current_frame_index_(0),
+      playback_mode_(PlaybackMode::Loop)
 {
     connect(&frame_timer_, &QTimer::timeout, this, [this]() {
         advance_frame();
@@ -56,6 +57,17 @@ void AnimationPlayer::start_idle_animation(int interval_ms)
         return;
     }
 
+    playback_mode_ = PlaybackMode::Loop;
+    frame_timer_.start(interval_ms);
+}
+
+void AnimationPlayer::start_one_shot_animation(int interval_ms)
+{
+    if (frames_.isEmpty()) {
+        return;
+    }
+
+    playback_mode_ = PlaybackMode::OneShot;
     frame_timer_.start(interval_ms);
 }
 
@@ -67,6 +79,18 @@ void AnimationPlayer::stop()
 void AnimationPlayer::advance_frame()
 {
     if (frames_.isEmpty()) {
+        return;
+    }
+
+    if (playback_mode_ == PlaybackMode::OneShot) {
+        if (current_frame_index_ >= frames_.size() - 1) {
+            frame_timer_.stop();
+            emit animation_finished();
+            return;
+        }
+
+        current_frame_index_ += 1;
+        emit frame_changed(frames_.at(current_frame_index_));
         return;
     }
 

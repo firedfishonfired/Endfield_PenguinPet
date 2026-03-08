@@ -16,7 +16,8 @@ WindowManager::WindowManager()
       drag_controller_(nullptr),
       animation_player_(nullptr),
       state_machine_(nullptr),
-      assets_root_directory_(resolve_assets_root_directory())
+      assets_root_directory_(resolve_assets_root_directory()),
+      is_click_animation_playing_(false)
 {
     window_.setWindowFlags(
         Qt::FramelessWindowHint |
@@ -35,6 +36,9 @@ WindowManager::WindowManager()
     sprite_label_->setGeometry(0, 0, window_.width(), window_.height());
 
     drag_controller_ = new DragController(&window_);
+    QObject::connect(drag_controller_, &DragController::left_clicked, &window_, [this]() {
+        on_left_click_action();
+    });
 
     setup_idle_animation();
     setup_behavior();
@@ -63,6 +67,38 @@ void WindowManager::show()
     window_.show();
 }
 
+void WindowManager::on_left_click_action()
+{
+    trigger_interaction_action();
+}
+
+void WindowManager::trigger_interaction_action()
+{
+    if (state_machine_ == nullptr || is_click_animation_playing_) {
+        return;
+    }
+
+    play_click_animation();
+}
+
+void WindowManager::play_click_animation()
+{
+    if (animation_player_ == nullptr) {
+        return;
+    }
+
+    const QString click_directory = assets_root_directory_ + "/Click";
+    if (animation_player_->load_frames_from_directory(click_directory, "CLICK")) {
+        is_click_animation_playing_ = true;
+        animation_player_->start_one_shot_animation(90);
+        return;
+    }
+
+    if (state_machine_ != nullptr) {
+        play_animation_for_state(state_machine_->current_state());
+    }
+}
+
 void WindowManager::setup_idle_animation()
 {
     animation_player_ = new AnimationPlayer();
@@ -75,6 +111,17 @@ void WindowManager::setup_idle_animation()
         sprite_label_->setPixmap(frame);
         sprite_label_->setGeometry(0, 0, frame.width(), frame.height());
         window_.setFixedSize(frame.size());
+    });
+
+    QObject::connect(animation_player_, &AnimationPlayer::animation_finished, &window_, [this]() {
+        if (!is_click_animation_playing_) {
+            return;
+        }
+
+        is_click_animation_playing_ = false;
+        if (state_machine_ != nullptr) {
+            play_animation_for_state(state_machine_->current_state());
+        }
     });
 }
 
@@ -92,7 +139,7 @@ void WindowManager::setup_behavior()
 
 void WindowManager::play_animation_for_state(PetStateMachine::State state)
 {
-    if (animation_player_ == nullptr) {
+    if (animation_player_ == nullptr || is_click_animation_playing_) {
         return;
     }
 
