@@ -50,7 +50,10 @@ bool DragController::eventFilter(QObject* watched, QEvent* event)
         if (left_button_pressed_ && (mouse_event->buttons() & Qt::LeftButton)) {
             const int move_distance = (mouse_event->globalPosition().toPoint() - press_global_position_).manhattanLength();
             if (move_distance > click_max_distance_px_) {
-                is_dragging_ = true;
+                if (!is_dragging_) {
+                    is_dragging_ = true;
+                    emit drag_started();
+                }
             }
 
         }
@@ -69,6 +72,7 @@ bool DragController::eventFilter(QObject* watched, QEvent* event)
         }
 
         if (mouse_event->button() == Qt::LeftButton && left_button_pressed_) {
+            const bool was_dragging = is_dragging_;
             const QPoint release_position = mouse_event->globalPosition().toPoint();
             const int move_distance = (release_position - press_global_position_).manhattanLength();
             const qint64 now_ms = QDateTime::currentMSecsSinceEpoch();
@@ -85,6 +89,9 @@ bool DragController::eventFilter(QObject* watched, QEvent* event)
 
             is_dragging_ = false;
             left_button_pressed_ = false;
+            if (was_dragging) {
+                emit drag_ended();
+            }
             return true;
         }
     }

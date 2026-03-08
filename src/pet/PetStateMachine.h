@@ -16,15 +16,23 @@ public:
     };
     Q_ENUM(State)
 
+    enum class WalkDirection {
+        Left,
+        Right
+    };
+    Q_ENUM(WalkDirection)
+
     explicit PetStateMachine(QObject* parent = nullptr);
 
     void start();
     void stop();
     State current_state() const;
+    WalkDirection current_walk_direction() const;
     void force_idle_after_interaction(int idle_duration_ms);
 
 signals:
     void state_changed(PetStateMachine::State state);
+    void walk_direction_changed(PetStateMachine::WalkDirection direction);
     void move_step(const QPoint& delta);
 
 private:
@@ -34,6 +42,7 @@ private:
     void on_walk_tick();
 
     State current_state_;
+    WalkDirection current_walk_direction_;
     QTimer state_timer_;
     QTimer walk_timer_;
     QPoint walk_delta_;

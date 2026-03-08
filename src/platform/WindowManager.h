@@ -24,8 +24,11 @@ public:
 private:
     void on_left_click_action();
     void on_right_click_action(const QPoint& global_pos);
+    void on_drag_started();
+    void on_drag_ended();
     void trigger_interaction_action();
     void play_click_animation();
+    void play_drag_animation();
     void setup_context_menu();
     void show_context_menu(const QPoint& global_pos);
     void toggle_mute();
@@ -43,8 +46,10 @@ private:
     DragController* drag_controller_;
     AnimationPlayer* animation_player_;
     PetStateMachine* state_machine_;
+    PetStateMachine::WalkDirection current_walk_direction_;
     QString assets_root_directory_;
     bool is_click_animation_playing_;
+    bool is_drag_animation_playing_;
     bool is_muted_;
     bool is_dialog_visible_;
     QMenu* context_menu_;

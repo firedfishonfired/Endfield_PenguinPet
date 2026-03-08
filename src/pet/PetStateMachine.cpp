@@ -5,6 +5,7 @@
 PetStateMachine::PetStateMachine(QObject* parent)
     : QObject(parent),
       current_state_(State::Idle),
+      current_walk_direction_(WalkDirection::Right),
       walk_delta_(2, 0)
 {
     connect(&state_timer_, &QTimer::timeout, this, [this]() {
@@ -37,6 +38,11 @@ PetStateMachine::State PetStateMachine::current_state() const
     return current_state_;
 }
 
+PetStateMachine::WalkDirection PetStateMachine::current_walk_direction() const
+{
+    return current_walk_direction_;
+}
+
 void PetStateMachine::force_idle_after_interaction(int idle_duration_ms)
 {
     current_state_ = State::Idle;
@@ -60,8 +66,10 @@ void PetStateMachine::enter_walk_state()
 
     const int direction = QRandomGenerator::global()->bounded(2) == 0 ? -1 : 1;
     const int speed = QRandomGenerator::global()->bounded(2, 5);
+    current_walk_direction_ = direction < 0 ? WalkDirection::Left : WalkDirection::Right;
     walk_delta_ = QPoint(direction * speed, 0);
 
+    emit walk_direction_changed(current_walk_direction_);
     emit state_changed(current_state_);
     walk_timer_.start(33);
     schedule_next_state_change(1000, 2200);

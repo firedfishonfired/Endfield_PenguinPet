@@ -18,8 +18,10 @@ WindowManager::WindowManager()
       drag_controller_(nullptr),
       animation_player_(nullptr),
       state_machine_(nullptr),
+      current_walk_direction_(PetStateMachine::WalkDirection::Right),
       assets_root_directory_(resolve_assets_root_directory()),
       is_click_animation_playing_(false),
+      is_drag_animation_playing_(false),
       is_muted_(false),
       is_dialog_visible_(true),
       context_menu_(nullptr),
@@ -49,6 +51,12 @@ WindowManager::WindowManager()
     });
     QObject::connect(drag_controller_, &DragController::right_clicked, &window_, [this](const QPoint& global_pos) {
         on_right_click_action(global_pos);
+    });
+    QObject::connect(drag_controller_, &DragController::drag_started, &window_, [this]() {
+        on_drag_started();
+    });
+    QObject::connect(drag_controller_, &DragController::drag_ended, &window_, [this]() {
+        on_drag_ended();
     });
 
     setup_context_menu();
@@ -104,6 +112,28 @@ void WindowManager::trigger_interaction_action()
     play_click_animation();
 }
 
+void WindowManager::on_drag_started()
+{
+    if (is_click_animation_playing_) {
+        return;
+    }
+
+    is_drag_animation_playing_ = true;
+    play_drag_animation();
+}
+
+void WindowManager::on_drag_ended()
+{
+    is_drag_animation_playing_ = false;
+    if (is_click_animation_playing_) {
+        return;
+    }
+
+    if (state_machine_ != nullptr) {
+        play_animation_for_state(state_machine_->current_state());
+    }
+}
+
 void WindowManager::play_click_animation()
 {
     if (animation_player_ == nullptr || state_machine_ == nullptr) {
@@ -119,6 +149,18 @@ void WindowManager::play_click_animation()
     }
 
     play_animation_for_state(state_machine_->current_state());
+}
+
+void WindowManager::play_drag_animation()
+{
+    if (animation_player_ == nullptr || is_click_animation_playing_) {
+        return;
+    }
+
+    const QString drag_directory = assets_root_directory_ + "/Drag";
+    if (animation_player_->load_frames_from_directory(drag_directory, "DRAG")) {
+        animation_player_->start_idle_animation(90);
+    }
 }
 
 void WindowManager::setup_context_menu()
@@ -200,6 +242,11 @@ void WindowManager::setup_idle_animation()
         }
 
         is_click_animation_playing_ = false;
+        if (is_drag_animation_playing_) {
+            play_drag_animation();
+            return;
+        }
+
         if (state_machine_ != nullptr) {
             play_animation_for_state(state_machine_->current_state());
         }
@@ -209,8 +256,15 @@ void WindowManager::setup_idle_animation()
 void WindowManager::setup_behavior()
 {
     state_machine_ = new PetStateMachine();
+    current_walk_direction_ = state_machine_->current_walk_direction();
     QObject::connect(state_machine_, &PetStateMachine::state_changed, &window_, [this](PetStateMachine::State state) {
         play_animation_for_state(state);
+    });
+    QObject::connect(state_machine_, &PetStateMachine::walk_direction_changed, &window_, [this](PetStateMachine::WalkDirection direction) {
+        current_walk_direction_ = direction;
+        if (state_machine_ != nullptr && state_machine_->current_state() == PetStateMachine::State::Walk) {
+            play_animation_for_state(PetStateMachine::State::Walk);
+        }
     });
     QObject::connect(state_machine_, &PetStateMachine::move_step, &window_, [this](const QPoint& delta) {
         apply_walk_step(delta);
@@ -220,7 +274,7 @@ void WindowManager::setup_behavior()
 
 void WindowManager::play_animation_for_state(PetStateMachine::State state)
 {
-    if (animation_player_ == nullptr || is_click_animation_playing_) {
+    if (animation_player_ == nullptr || is_click_animation_playing_ || is_drag_animation_playing_) {
         return;
     }
 
@@ -229,8 +283,13 @@ void WindowManager::play_animation_for_state(PetStateMachine::State state)
     int interval_ms = 150;
 
     if (state == PetStateMachine::State::Walk) {
-        directory_path = assets_root_directory_ + "/Walk";
-        frame_prefix = "WALK";
+        if (current_walk_direction_ == PetStateMachine::WalkDirection::Left) {
+            directory_path = assets_root_directory_ + "/WalkLeft";
+            frame_prefix = "WALK_LEFT";
+        } else {
+            directory_path = assets_root_directory_ + "/WalkRight";
+            frame_prefix = "WALK_RIGHT";
+        }
         interval_ms = 90;
     } else {
         directory_path = assets_root_directory_ + "/Idle";
@@ -240,6 +299,13 @@ void WindowManager::play_animation_for_state(PetStateMachine::State state)
 
     if (animation_player_->load_frames_from_directory(directory_path, frame_prefix)) {
         animation_player_->start_idle_animation(interval_ms);
+        return;
+    }
+
+    if (state == PetStateMachine::State::Walk) {
+        if (animation_player_->load_frames_from_directory(assets_root_directory_ + "/Walk", "WALK")) {
+            animation_player_->start_idle_animation(interval_ms);
+        }
     }
 }
 

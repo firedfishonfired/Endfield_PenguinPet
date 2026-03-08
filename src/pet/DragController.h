@@ -18,6 +18,8 @@ public:
 signals:
     void left_clicked();
     void right_clicked(const QPoint& global_pos);
+    void drag_started();
+    void drag_ended();
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
