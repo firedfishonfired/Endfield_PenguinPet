@@ -13,7 +13,7 @@ class AnimationPlayer : public QObject
 public:
     explicit AnimationPlayer(QObject* parent = nullptr);
 
-    bool load_frames_from_directory(const QString& directory_path);
+    bool load_frames_from_directory(const QString& directory_path, const QString& frame_prefix = QString());
     void start_idle_animation(int interval_ms = 120);
     void stop();
 

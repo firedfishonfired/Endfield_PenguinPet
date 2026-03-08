@@ -15,7 +15,8 @@ WindowManager::WindowManager()
     : sprite_label_(nullptr),
       drag_controller_(nullptr),
       animation_player_(nullptr),
-      state_machine_(nullptr)
+      state_machine_(nullptr),
+      assets_root_directory_(resolve_assets_root_directory())
 {
     window_.setWindowFlags(
         Qt::FramelessWindowHint |
@@ -75,20 +76,43 @@ void WindowManager::setup_idle_animation()
         sprite_label_->setGeometry(0, 0, frame.width(), frame.height());
         window_.setFixedSize(frame.size());
     });
-
-    const QString assets_directory = resolve_assets_directory();
-    if (animation_player_->load_frames_from_directory(assets_directory)) {
-        animation_player_->start_idle_animation(150);
-    }
 }
 
 void WindowManager::setup_behavior()
 {
     state_machine_ = new PetStateMachine();
+    QObject::connect(state_machine_, &PetStateMachine::state_changed, &window_, [this](PetStateMachine::State state) {
+        play_animation_for_state(state);
+    });
     QObject::connect(state_machine_, &PetStateMachine::move_step, &window_, [this](const QPoint& delta) {
         apply_walk_step(delta);
     });
     state_machine_->start();
+}
+
+void WindowManager::play_animation_for_state(PetStateMachine::State state)
+{
+    if (animation_player_ == nullptr) {
+        return;
+    }
+
+    QString directory_path;
+    QString frame_prefix;
+    int interval_ms = 150;
+
+    if (state == PetStateMachine::State::Walk) {
+        directory_path = assets_root_directory_ + "/Walk";
+        frame_prefix = "WALK";
+        interval_ms = 90;
+    } else {
+        directory_path = assets_root_directory_ + "/Idle";
+        frame_prefix = "IDLE";
+        interval_ms = 150;
+    }
+
+    if (animation_player_->load_frames_from_directory(directory_path, frame_prefix)) {
+        animation_player_->start_idle_animation(interval_ms);
+    }
 }
 
 void WindowManager::apply_walk_step(const QPoint& delta)
@@ -125,11 +149,11 @@ void WindowManager::apply_walk_step(const QPoint& delta)
     window_.move(next_position);
 }
 
-QString WindowManager::resolve_assets_directory() const
+QString WindowManager::resolve_assets_root_directory() const
 {
-    const QString default_assets = QString::fromUtf8(PROJECT_ROOT_DIR) + "/assets/testCharacterPNG";
-    if (QDir(default_assets).exists()) {
-        return default_assets;
+    const QString default_root = QString::fromUtf8(PROJECT_ROOT_DIR) + "/assets/testCharacterPNG";
+    if (QDir(default_root).exists()) {
+        return default_root;
     }
 
     const QString app_directory = QCoreApplication::applicationDirPath();
@@ -143,5 +167,5 @@ QString WindowManager::resolve_assets_directory() const
         return fallback_two;
     }
 
-    return default_assets;
+    return default_root;
 }

@@ -12,7 +12,7 @@ AnimationPlayer::AnimationPlayer(QObject* parent)
     });
 }
 
-bool AnimationPlayer::load_frames_from_directory(const QString& directory_path)
+bool AnimationPlayer::load_frames_from_directory(const QString& directory_path, const QString& frame_prefix)
 {
     QDir frame_directory(directory_path);
     if (!frame_directory.exists()) {
@@ -31,6 +31,10 @@ bool AnimationPlayer::load_frames_from_directory(const QString& directory_path)
 
     frames_.clear();
     for (const QString& frame_file : frame_files) {
+        if (!frame_prefix.isEmpty() && !frame_file.startsWith(frame_prefix, Qt::CaseInsensitive)) {
+            continue;
+        }
+
         const QPixmap frame(frame_directory.filePath(frame_file));
         if (!frame.isNull()) {
             frames_.append(frame);
