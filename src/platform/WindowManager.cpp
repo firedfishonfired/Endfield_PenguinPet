@@ -83,20 +83,19 @@ void WindowManager::trigger_interaction_action()
 
 void WindowManager::play_click_animation()
 {
-    if (animation_player_ == nullptr) {
+    if (animation_player_ == nullptr || state_machine_ == nullptr) {
         return;
     }
 
     const QString click_directory = assets_root_directory_ + "/Click";
     if (animation_player_->load_frames_from_directory(click_directory, "CLICK")) {
         is_click_animation_playing_ = true;
+        state_machine_->force_idle_after_interaction(1500);
         animation_player_->start_one_shot_animation(90);
         return;
     }
 
-    if (state_machine_ != nullptr) {
-        play_animation_for_state(state_machine_->current_state());
-    }
+    play_animation_for_state(state_machine_->current_state());
 }
 
 void WindowManager::setup_idle_animation()
@@ -164,6 +163,10 @@ void WindowManager::play_animation_for_state(PetStateMachine::State state)
 
 void WindowManager::apply_walk_step(const QPoint& delta)
 {
+    if (is_click_animation_playing_) {
+        return;
+    }
+
     if (drag_controller_ != nullptr && drag_controller_->is_dragging()) {
         return;
     }

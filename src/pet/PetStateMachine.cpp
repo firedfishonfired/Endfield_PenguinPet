@@ -37,6 +37,15 @@ PetStateMachine::State PetStateMachine::current_state() const
     return current_state_;
 }
 
+void PetStateMachine::force_idle_after_interaction(int idle_duration_ms)
+{
+    current_state_ = State::Idle;
+    walk_timer_.stop();
+    state_timer_.stop();
+    emit state_changed(current_state_);
+    state_timer_.start(idle_duration_ms);
+}
+
 void PetStateMachine::enter_idle_state()
 {
     current_state_ = State::Idle;

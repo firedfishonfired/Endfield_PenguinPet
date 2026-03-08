@@ -21,6 +21,7 @@ public:
     void start();
     void stop();
     State current_state() const;
+    void force_idle_after_interaction(int idle_duration_ms);
 
 signals:
     void state_changed(PetStateMachine::State state);
