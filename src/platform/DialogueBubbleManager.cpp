@@ -81,6 +81,12 @@ bool DialogueBubbleManager::load_dialogue_config(const QString& file_path)
             continue;
         }
 
+        // Any non-section markdown heading breaks the current dialogue section context.
+        if (line.startsWith("#")) {
+            current_section.clear();
+            continue;
+        }
+
         if (current_section.isEmpty() || !line.startsWith("- ")) {
             continue;
         }
