@@ -17,6 +17,7 @@ public:
 
 signals:
     void left_clicked();
+    void right_clicked(const QPoint& global_pos);
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;

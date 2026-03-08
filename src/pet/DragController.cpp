@@ -39,6 +39,10 @@ bool DragController::eventFilter(QObject* watched, QEvent* event)
             press_timer_.restart();
             return true;
         }
+
+        if (mouse_event->button() == Qt::RightButton) {
+            return true;
+        }
     }
 
     if (event->type() == QEvent::MouseMove) {
@@ -59,6 +63,11 @@ bool DragController::eventFilter(QObject* watched, QEvent* event)
 
     if (event->type() == QEvent::MouseButtonRelease) {
         QMouseEvent* mouse_event = static_cast<QMouseEvent*>(event);
+        if (mouse_event->button() == Qt::RightButton) {
+            emit right_clicked(mouse_event->globalPosition().toPoint());
+            return true;
+        }
+
         if (mouse_event->button() == Qt::LeftButton && left_button_pressed_) {
             const QPoint release_position = mouse_event->globalPosition().toPoint();
             const int move_distance = (release_position - press_global_position_).manhattanLength();

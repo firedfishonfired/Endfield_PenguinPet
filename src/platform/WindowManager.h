@@ -10,6 +10,8 @@
 class AnimationPlayer;
 class DragController;
 class QLabel;
+class QMenu;
+class QAction;
 
 class WindowManager
 {
@@ -21,8 +23,15 @@ public:
 
 private:
     void on_left_click_action();
+    void on_right_click_action(const QPoint& global_pos);
     void trigger_interaction_action();
     void play_click_animation();
+    void setup_context_menu();
+    void show_context_menu(const QPoint& global_pos);
+    void toggle_mute();
+    void toggle_dialog_visibility();
+    void quit_application();
+    void refresh_context_menu_labels();
     void setup_idle_animation();
     void setup_behavior();
     void play_animation_for_state(PetStateMachine::State state);
@@ -36,6 +45,12 @@ private:
     PetStateMachine* state_machine_;
     QString assets_root_directory_;
     bool is_click_animation_playing_;
+    bool is_muted_;
+    bool is_dialog_visible_;
+    QMenu* context_menu_;
+    QAction* mute_action_;
+    QAction* dialog_action_;
+    QAction* quit_action_;
 };
 
 #endif // WINDOW_MANAGER_H

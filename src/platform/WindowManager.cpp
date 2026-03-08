@@ -4,8 +4,10 @@
 #include <QDir>
 #include <QGuiApplication>
 #include <QLabel>
+#include <QMenu>
 #include <QScreen>
 #include <Qt>
+#include <QAction>
 
 #include "pet/DragController.h"
 #include "pet/PetStateMachine.h"
@@ -17,7 +19,13 @@ WindowManager::WindowManager()
       animation_player_(nullptr),
       state_machine_(nullptr),
       assets_root_directory_(resolve_assets_root_directory()),
-      is_click_animation_playing_(false)
+      is_click_animation_playing_(false),
+      is_muted_(false),
+      is_dialog_visible_(true),
+      context_menu_(nullptr),
+      mute_action_(nullptr),
+      dialog_action_(nullptr),
+      quit_action_(nullptr)
 {
     window_.setWindowFlags(
         Qt::FramelessWindowHint |
@@ -39,7 +47,11 @@ WindowManager::WindowManager()
     QObject::connect(drag_controller_, &DragController::left_clicked, &window_, [this]() {
         on_left_click_action();
     });
+    QObject::connect(drag_controller_, &DragController::right_clicked, &window_, [this](const QPoint& global_pos) {
+        on_right_click_action(global_pos);
+    });
 
+    setup_context_menu();
     setup_idle_animation();
     setup_behavior();
 }
@@ -58,6 +70,12 @@ WindowManager::~WindowManager()
         state_machine_ = nullptr;
     }
 
+    delete context_menu_;
+    context_menu_ = nullptr;
+    mute_action_ = nullptr;
+    dialog_action_ = nullptr;
+    quit_action_ = nullptr;
+
     delete drag_controller_;
     drag_controller_ = nullptr;
 }
@@ -70,6 +88,11 @@ void WindowManager::show()
 void WindowManager::on_left_click_action()
 {
     trigger_interaction_action();
+}
+
+void WindowManager::on_right_click_action(const QPoint& global_pos)
+{
+    show_context_menu(global_pos);
 }
 
 void WindowManager::trigger_interaction_action()
@@ -96,6 +119,65 @@ void WindowManager::play_click_animation()
     }
 
     play_animation_for_state(state_machine_->current_state());
+}
+
+void WindowManager::setup_context_menu()
+{
+    context_menu_ = new QMenu(&window_);
+    mute_action_ = context_menu_->addAction(QString());
+    dialog_action_ = context_menu_->addAction(QString());
+    context_menu_->addSeparator();
+    quit_action_ = context_menu_->addAction(QStringLiteral("退出"));
+
+    QObject::connect(mute_action_, &QAction::triggered, &window_, [this]() {
+        toggle_mute();
+    });
+    QObject::connect(dialog_action_, &QAction::triggered, &window_, [this]() {
+        toggle_dialog_visibility();
+    });
+    QObject::connect(quit_action_, &QAction::triggered, &window_, [this]() {
+        quit_application();
+    });
+
+    refresh_context_menu_labels();
+}
+
+void WindowManager::show_context_menu(const QPoint& global_pos)
+{
+    if (context_menu_ == nullptr) {
+        return;
+    }
+
+    refresh_context_menu_labels();
+    context_menu_->popup(global_pos);
+}
+
+void WindowManager::toggle_mute()
+{
+    is_muted_ = !is_muted_;
+    refresh_context_menu_labels();
+}
+
+void WindowManager::toggle_dialog_visibility()
+{
+    is_dialog_visible_ = !is_dialog_visible_;
+    refresh_context_menu_labels();
+}
+
+void WindowManager::quit_application()
+{
+    QCoreApplication::quit();
+}
+
+void WindowManager::refresh_context_menu_labels()
+{
+    if (mute_action_ != nullptr) {
+        mute_action_->setText(is_muted_ ? QStringLiteral("取消静音") : QStringLiteral("静音"));
+    }
+
+    if (dialog_action_ != nullptr) {
+        dialog_action_->setText(is_dialog_visible_ ? QStringLiteral("隐藏对话") : QStringLiteral("显示对话"));
+    }
 }
 
 void WindowManager::setup_idle_animation()
