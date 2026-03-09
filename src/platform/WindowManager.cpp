@@ -231,12 +231,18 @@ void WindowManager::show_context_menu(const QPoint& global_pos)
 
 void WindowManager::toggle_mute()
 {
-    is_muted_ = !is_muted_;
     if (audio_manager_ != nullptr) {
-        audio_manager_->set_muted(is_muted_);
         if (!is_muted_) {
             audio_manager_->play_event_sound("menu_action");
+            is_muted_ = true;
+            audio_manager_->set_muted(true);
+        } else {
+            is_muted_ = false;
+            audio_manager_->set_muted(false);
+            audio_manager_->play_event_sound("menu_action");
         }
+    } else {
+        is_muted_ = !is_muted_;
     }
     refresh_context_menu_labels();
 }
@@ -322,7 +328,10 @@ void WindowManager::setup_behavior()
         if (dialogue_bubble_manager_ != nullptr) {
             dialogue_bubble_manager_->set_behavior_state(state == PetStateMachine::State::Walk ? "walk" : "idle");
         }
-        if (audio_manager_ != nullptr && state == PetStateMachine::State::Walk) {
+        if (audio_manager_ != nullptr &&
+            state == PetStateMachine::State::Walk &&
+            !is_drag_animation_playing_ &&
+            (drag_controller_ == nullptr || !drag_controller_->is_dragging())) {
             audio_manager_->play_event_sound("walk");
         }
         play_animation_for_state(state);
