@@ -274,7 +274,76 @@
 		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginTargets-debug.cmake",
 		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginTargets-relwithdebinfo.cmake",
 		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginAdditionalTargetInfo.cmake",
-		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Widgets/Qt6WidgetsVersionlessAliasTargets.cmake"
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Widgets/Qt6WidgetsVersionlessAliasTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaConfigVersion.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaConfigVersionImpl.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaDependencies.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentConfigVersion.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentConfigVersionImpl.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentDependencies.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentVersionlessAliasTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkDependencies.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkPlugins.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QSchannelBackendPluginConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QSchannelBackendPluginTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QSchannelBackendPluginTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QSchannelBackendPluginTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QSchannelBackendPluginAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaMacros.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaPlugins.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QWindowsMediaPluginConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QWindowsMediaPluginTargets.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QWindowsMediaPluginTargets-debug.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QWindowsMediaPluginTargets-relwithdebinfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6QWindowsMediaPluginAdditionalTargetInfo.cmake",
+		"E:/Qt/6.10.2/msvc2022_64/lib/cmake/Qt6Multimedia/Qt6MultimediaVersionlessAliasTargets.cmake"
 	],
 	"CMAKE_SOURCE_DIR" : "E:/ProjectStore/Desktop_pet_PG",
 	"CROSS_CONFIG" : false,
@@ -292,6 +361,12 @@
 			"E:/ProjectStore/Desktop_pet_PG/src/pet/PetStateMachine.h",
 			"MU",
 			"GPBWGNB2W6/moc_PetStateMachine.cpp",
+			null
+		],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/platform/AudioManager.h",
+			"MU",
+			"36A7VMLXJR/moc_AudioManager.cpp",
 			null
 		],
 		[
@@ -330,6 +405,8 @@
 		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
+		"QT_MULTIMEDIA_LIB",
+		"QT_NETWORK_LIB",
 		"QT_WIDGETS_LIB",
 		"UNICODE",
 		"WIN32",
@@ -343,6 +420,8 @@
 		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
+		"QT_MULTIMEDIA_LIB",
+		"QT_NETWORK_LIB",
 		"QT_NO_DEBUG",
 		"QT_WIDGETS_LIB",
 		"UNICODE",
@@ -357,6 +436,8 @@
 		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
+		"QT_MULTIMEDIA_LIB",
+		"QT_NETWORK_LIB",
 		"QT_NO_DEBUG",
 		"QT_WIDGETS_LIB",
 		"UNICODE",
@@ -371,6 +452,8 @@
 		"PROJECT_ROOT_DIR=\"E:/ProjectStore/Desktop_pet_PG\"",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
+		"QT_MULTIMEDIA_LIB",
+		"QT_NETWORK_LIB",
 		"QT_NO_DEBUG",
 		"QT_WIDGETS_LIB",
 		"UNICODE",
@@ -395,7 +478,9 @@
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
 		"E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
-		"E:/Qt/6.10.2/msvc2022_64/include/QtGui"
+		"E:/Qt/6.10.2/msvc2022_64/include/QtGui",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtMultimedia",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtNetwork"
 	],
 	"MOC_INCLUDES_MinSizeRel" : 
 	[
@@ -404,7 +489,9 @@
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
 		"E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
-		"E:/Qt/6.10.2/msvc2022_64/include/QtGui"
+		"E:/Qt/6.10.2/msvc2022_64/include/QtGui",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtMultimedia",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtNetwork"
 	],
 	"MOC_INCLUDES_RelWithDebInfo" : 
 	[
@@ -413,7 +500,9 @@
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
 		"E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
-		"E:/Qt/6.10.2/msvc2022_64/include/QtGui"
+		"E:/Qt/6.10.2/msvc2022_64/include/QtGui",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtMultimedia",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtNetwork"
 	],
 	"MOC_INCLUDES_Release" : 
 	[
@@ -422,7 +511,9 @@
 		"E:/Qt/6.10.2/msvc2022_64/include",
 		"E:/Qt/6.10.2/msvc2022_64/include/QtCore",
 		"E:/Qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
-		"E:/Qt/6.10.2/msvc2022_64/include/QtGui"
+		"E:/Qt/6.10.2/msvc2022_64/include/QtGui",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtMultimedia",
+		"E:/Qt/6.10.2/msvc2022_64/include/QtNetwork"
 	],
 	"MOC_MACRO_NAMES" : 
 	[
@@ -473,6 +564,11 @@
 		],
 		[
 			"E:/ProjectStore/Desktop_pet_PG/src/pet/PetStateMachine.cpp",
+			"MU",
+			null
+		],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/platform/AudioManager.cpp",
 			"MU",
 			null
 		],

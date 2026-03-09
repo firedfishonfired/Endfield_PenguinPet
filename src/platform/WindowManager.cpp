@@ -10,6 +10,7 @@
 #include <Qt>
 #include <QAction>
 
+#include "platform/AudioManager.h"
 #include "platform/DialogueBubbleManager.h"
 #include "pet/DragController.h"
 #include "pet/PetStateMachine.h"
@@ -19,6 +20,7 @@ WindowManager::WindowManager()
     : sprite_label_(nullptr),
       drag_controller_(nullptr),
       animation_player_(nullptr),
+      audio_manager_(nullptr),
       dialogue_bubble_manager_(nullptr),
       state_machine_(nullptr),
       current_walk_direction_(PetStateMachine::WalkDirection::Right),
@@ -63,6 +65,8 @@ WindowManager::WindowManager()
     });
 
     setup_context_menu();
+    audio_manager_ = new AudioManager(resolve_audio_root_directory(), &window_);
+    audio_manager_->set_muted(is_muted_);
     setup_dialogue_system();
     setup_idle_animation();
     setup_behavior();
@@ -75,6 +79,9 @@ WindowManager::~WindowManager()
         delete animation_player_;
         animation_player_ = nullptr;
     }
+
+    delete audio_manager_;
+    audio_manager_ = nullptr;
 
     delete dialogue_bubble_manager_;
     dialogue_bubble_manager_ = nullptr;
@@ -122,6 +129,9 @@ void WindowManager::trigger_interaction_action()
         return;
     }
 
+    if (audio_manager_ != nullptr) {
+        audio_manager_->play_event_sound("click_feedback");
+    }
     play_click_animation();
 }
 
@@ -133,6 +143,10 @@ void WindowManager::on_drag_started()
 
     if (is_click_animation_playing_) {
         return;
+    }
+
+    if (audio_manager_ != nullptr) {
+        audio_manager_->play_event_sound("drag_start");
     }
 
     is_drag_animation_playing_ = true;
@@ -218,6 +232,12 @@ void WindowManager::show_context_menu(const QPoint& global_pos)
 void WindowManager::toggle_mute()
 {
     is_muted_ = !is_muted_;
+    if (audio_manager_ != nullptr) {
+        audio_manager_->set_muted(is_muted_);
+        if (!is_muted_) {
+            audio_manager_->play_event_sound("menu_action");
+        }
+    }
     refresh_context_menu_labels();
 }
 
@@ -227,11 +247,17 @@ void WindowManager::toggle_dialog_visibility()
     if (dialogue_bubble_manager_ != nullptr) {
         dialogue_bubble_manager_->set_enabled(is_dialog_visible_);
     }
+    if (audio_manager_ != nullptr) {
+        audio_manager_->play_event_sound("menu_action");
+    }
     refresh_context_menu_labels();
 }
 
 void WindowManager::quit_application()
 {
+    if (audio_manager_ != nullptr) {
+        audio_manager_->play_event_sound("menu_action");
+    }
     QCoreApplication::quit();
 }
 
@@ -295,6 +321,9 @@ void WindowManager::setup_behavior()
     QObject::connect(state_machine_, &PetStateMachine::state_changed, &window_, [this](PetStateMachine::State state) {
         if (dialogue_bubble_manager_ != nullptr) {
             dialogue_bubble_manager_->set_behavior_state(state == PetStateMachine::State::Walk ? "walk" : "idle");
+        }
+        if (audio_manager_ != nullptr && state == PetStateMachine::State::Walk) {
+            audio_manager_->play_event_sound("walk");
         }
         play_animation_for_state(state);
     });
@@ -402,6 +431,27 @@ QString WindowManager::resolve_assets_root_directory() const
     }
 
     const QString fallback_two = QDir::cleanPath(app_directory + "/../../assets/testCharacterPNG");
+    if (QDir(fallback_two).exists()) {
+        return fallback_two;
+    }
+
+    return default_root;
+}
+
+QString WindowManager::resolve_audio_root_directory() const
+{
+    const QString default_root = QString::fromUtf8(PROJECT_ROOT_DIR) + "/assets/audio";
+    if (QDir(default_root).exists()) {
+        return default_root;
+    }
+
+    const QString app_directory = QCoreApplication::applicationDirPath();
+    const QString fallback_one = QDir::cleanPath(app_directory + "/../assets/audio");
+    if (QDir(fallback_one).exists()) {
+        return fallback_one;
+    }
+
+    const QString fallback_two = QDir::cleanPath(app_directory + "/../../assets/audio");
     if (QDir(fallback_two).exists()) {
         return fallback_two;
     }

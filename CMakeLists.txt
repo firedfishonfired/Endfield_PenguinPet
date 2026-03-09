@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Multimedia)
 
 set(SOURCES
     src/core/main.cpp
@@ -21,6 +21,8 @@ set(SOURCES
     src/platform/WindowManager.h
     src/platform/DialogueBubbleManager.cpp
     src/platform/DialogueBubbleManager.h
+    src/platform/AudioManager.cpp
+    src/platform/AudioManager.h
     src/render/AnimationPlayer.cpp
     src/render/AnimationPlayer.h
 )
@@ -37,10 +39,25 @@ target_compile_definitions(desktop_pet PRIVATE
 
 target_link_libraries(desktop_pet
     Qt6::Widgets
+    Qt6::Multimedia
 )
 
 if(WIN32)
+    get_filename_component(QT6_INSTALL_PREFIX "${Qt6_DIR}/../../.." ABSOLUTE)
+    set(QT6_MULTIMEDIA_PLUGIN_DIR "${QT6_INSTALL_PREFIX}/plugins/multimedia")
+
     set_target_properties(desktop_pet PROPERTIES
         WIN32_EXECUTABLE TRUE
+    )
+
+    add_custom_command(TARGET desktop_pet POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_FILE:Qt6::Multimedia>
+            $<TARGET_FILE_DIR:desktop_pet>
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+            $<TARGET_FILE_DIR:desktop_pet>/multimedia
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${QT6_MULTIMEDIA_PLUGIN_DIR}"
+            $<TARGET_FILE_DIR:desktop_pet>/multimedia
     )
 endif()
