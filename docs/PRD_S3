@@ -1,0 +1,40 @@
+# Desktop Pet PRD S3
+
+## 1. Overview
+Desktop pet application that lives on the user's desktop and performs autonomous behaviors.
+
+## 2. Goals
+- Provide a living character on the desktop
+- Encourage interaction through simple gameplay elements
+
+## 3. Core Systems
+- Pet movement system
+- Animation system
+- Interaction system
+- Device system
+
+## 4. Current Features
+- Idle / Walk state machine
+- PNG sequence animation
+- Desktop window rendering
+
+## 5. Upcoming Feature: Device Interaction System
+
+### Description
+The pet can randomly generate devices during idle behavior.  
+Devices exist on the desktop and have their own lifecycle and animations.
+
+### Gameplay Rules
+
+Pet:
+- Pet randomly walks around the desktop
+- When entering idle state there is a chance to trigger a spawn action
+
+Device:
+- Spawn animation
+- Idle animation
+- Disappear animation
+- Lifecycle timer
+
+Interaction:
+- Clicking the device extends its lifetime
