@@ -27,6 +27,10 @@ public:
     void show();
 
 private:
+    bool handle_idle_device_spawn();
+    bool play_place_device_animation();
+    void finalize_pending_device_spawn_request();
+    void cancel_pending_device_spawn_request();
     void on_left_click_action();
     void on_right_click_action(const QPoint& global_pos);
     void on_drag_started();
@@ -64,9 +68,13 @@ private:
     QString assets_root_directory_;
     QTimer device_update_timer_;
     bool is_click_animation_playing_;
+    bool is_place_device_animation_playing_;
     bool is_drag_animation_playing_;
+    bool has_pending_device_spawn_request_;
     bool is_muted_;
     bool is_dialog_visible_;
+    QRect pending_device_spawn_pet_geometry_;
+    QRect pending_device_spawn_available_area_;
     QMenu* context_menu_;
     QAction* mute_action_;
     QAction* dialog_action_;

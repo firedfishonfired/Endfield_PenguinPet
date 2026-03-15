@@ -30,7 +30,9 @@ WindowManager::WindowManager()
       current_walk_direction_(PetStateMachine::WalkDirection::Right),
       assets_root_directory_(resolve_assets_root_directory()),
       is_click_animation_playing_(false),
+      is_place_device_animation_playing_(false),
       is_drag_animation_playing_(false),
+      has_pending_device_spawn_request_(false),
       is_muted_(false),
       is_dialog_visible_(true),
       context_menu_(nullptr),
@@ -123,6 +125,10 @@ void WindowManager::show()
 
 void WindowManager::on_left_click_action()
 {
+    if (is_place_device_animation_playing_) {
+        cancel_pending_device_spawn_request();
+    }
+
     trigger_interaction_action();
     if (dialogue_bubble_manager_ != nullptr) {
         dialogue_bubble_manager_->trigger_click_dialogue();
@@ -148,6 +154,10 @@ void WindowManager::trigger_interaction_action()
 
 void WindowManager::on_drag_started()
 {
+    if (is_place_device_animation_playing_) {
+        cancel_pending_device_spawn_request();
+    }
+
     if (dialogue_bubble_manager_ != nullptr) {
         dialogue_bubble_manager_->set_dragging(true);
     }
@@ -373,11 +383,26 @@ void WindowManager::setup_idle_animation()
     });
 
     QObject::connect(animation_player_, &AnimationPlayer::animation_finished, &window_, [this]() {
-        if (!is_click_animation_playing_) {
+        if (is_click_animation_playing_) {
+            is_click_animation_playing_ = false;
+            if (is_drag_animation_playing_) {
+                play_drag_animation();
+                return;
+            }
+
+            if (state_machine_ != nullptr) {
+                play_animation_for_state(state_machine_->current_state());
+            }
             return;
         }
 
-        is_click_animation_playing_ = false;
+        if (!is_place_device_animation_playing_) {
+            return;
+        }
+
+        is_place_device_animation_playing_ = false;
+        finalize_pending_device_spawn_request();
+
         if (is_drag_animation_playing_) {
             play_drag_animation();
             return;
@@ -399,16 +424,16 @@ void WindowManager::setup_behavior()
         }
         if (audio_manager_ != nullptr &&
             state == PetStateMachine::State::Walk &&
+            !is_place_device_animation_playing_ &&
             !is_drag_animation_playing_ &&
             (drag_controller_ == nullptr || !drag_controller_->is_dragging())) {
             audio_manager_->play_event_sound("walk");
         }
-        if (state == PetStateMachine::State::Idle && device_system_ != nullptr) {
-            QScreen* screen = window_.screen();
-            const QRect available_area = screen != nullptr
-                ? screen->availableGeometry()
-                : QRect(window_.pos(), window_.size());
-            device_system_->try_spawn_device_for_idle(window_.geometry(), available_area);
+        if (state == PetStateMachine::State::Idle && handle_idle_device_spawn()) {
+            return;
+        }
+        if (is_place_device_animation_playing_) {
+            return;
         }
         play_animation_for_state(state);
     });
@@ -426,7 +451,10 @@ void WindowManager::setup_behavior()
 
 void WindowManager::play_animation_for_state(PetStateMachine::State state)
 {
-    if (animation_player_ == nullptr || is_click_animation_playing_ || is_drag_animation_playing_) {
+    if (animation_player_ == nullptr ||
+        is_click_animation_playing_ ||
+        is_place_device_animation_playing_ ||
+        is_drag_animation_playing_) {
         return;
     }
 
@@ -463,7 +491,7 @@ void WindowManager::play_animation_for_state(PetStateMachine::State state)
 
 void WindowManager::apply_walk_step(const QPoint& delta)
 {
-    if (is_click_animation_playing_) {
+    if (is_click_animation_playing_ || is_place_device_animation_playing_) {
         return;
     }
 
@@ -499,6 +527,79 @@ void WindowManager::apply_walk_step(const QPoint& delta)
     window_.move(next_position);
     if (dialogue_bubble_manager_ != nullptr) {
         dialogue_bubble_manager_->update_dialogue_bubble_position();
+    }
+}
+
+bool WindowManager::handle_idle_device_spawn()
+{
+    if (device_system_ == nullptr || has_pending_device_spawn_request_) {
+        return false;
+    }
+
+    QScreen* screen = window_.screen();
+    const QRect available_area = screen != nullptr
+        ? screen->availableGeometry()
+        : QRect(window_.pos(), window_.size());
+    const QRect pet_geometry = window_.geometry();
+
+    if (!device_system_->should_spawn_for_idle_now()) {
+        return false;
+    }
+
+    pending_device_spawn_pet_geometry_ = pet_geometry;
+    pending_device_spawn_available_area_ = available_area;
+    has_pending_device_spawn_request_ = true;
+
+    if (!play_place_device_animation()) {
+        finalize_pending_device_spawn_request();
+        return false;
+    }
+
+    return true;
+}
+
+bool WindowManager::play_place_device_animation()
+{
+    if (animation_player_ == nullptr) {
+        return false;
+    }
+
+    const QString directory = assets_root_directory_ + "/PlaceDevice";
+    if (!animation_player_->load_frames_from_directory(directory, "PLACE_DEVICE")) {
+        return false;
+    }
+
+    if (audio_manager_ != nullptr) {
+        audio_manager_->play_event_sound("device_place");
+    }
+    if (dialogue_bubble_manager_ != nullptr) {
+        dialogue_bubble_manager_->trigger_place_device_dialogue();
+    }
+
+    is_place_device_animation_playing_ = true;
+    animation_player_->start_one_shot_animation(90);
+    return true;
+}
+
+void WindowManager::finalize_pending_device_spawn_request()
+{
+    if (!has_pending_device_spawn_request_ || device_system_ == nullptr) {
+        has_pending_device_spawn_request_ = false;
+        return;
+    }
+
+    device_system_->spawn_device_for_idle_request(
+        pending_device_spawn_pet_geometry_,
+        pending_device_spawn_available_area_);
+    has_pending_device_spawn_request_ = false;
+}
+
+void WindowManager::cancel_pending_device_spawn_request()
+{
+    has_pending_device_spawn_request_ = false;
+    is_place_device_animation_playing_ = false;
+    if (animation_player_ != nullptr) {
+        animation_player_->stop();
     }
 }
 

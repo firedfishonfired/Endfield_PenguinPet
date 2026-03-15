@@ -24,6 +24,7 @@ private:
     QSoundEffect* click_feedback_sound_;
     QSoundEffect* walk_sound_;
     QSoundEffect* drag_start_sound_;
+    QSoundEffect* device_place_sound_;
     QSoundEffect* menu_action_sound_;
     bool is_muted_;
 };

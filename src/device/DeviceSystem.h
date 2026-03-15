@@ -29,6 +29,8 @@ public:
     void clear();
     void configure_idle_spawn(double probability, int cooldown_ms, int max_active_devices);
     QString try_spawn_device_for_idle(const QRect& pet_geometry, const QRect& available_area);
+    bool should_spawn_for_idle_now();
+    QString spawn_device_for_idle_request(const QRect& pet_geometry, const QRect& available_area);
     void update_devices(int delta_ms);
     void set_default_device_lifetime_ms(int lifetime_ms);
     void configure_device_interaction(int lifetime_bonus_ms, int click_cooldown_ms);

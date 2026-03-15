@@ -158,6 +158,11 @@ void DialogueBubbleManager::trigger_click_dialogue()
     trigger_random_dialogue("click_feedback");
 }
 
+void DialogueBubbleManager::trigger_place_device_dialogue()
+{
+    trigger_random_dialogue("place_device");
+}
+
 void DialogueBubbleManager::update_dialogue_bubble_position()
 {
     if (bubble_label_ == nullptr || target_window_ == nullptr || !bubble_label_->isVisible()) {

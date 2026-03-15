@@ -10,6 +10,7 @@ AudioManager::AudioManager(const QString& audio_root_directory, QObject* parent)
       click_feedback_sound_(create_sound_effect(QDir(audio_root_directory).filePath("click_feedback.wav"))),
       walk_sound_(create_sound_effect(QDir(audio_root_directory).filePath("walk.wav"))),
       drag_start_sound_(create_sound_effect(QDir(audio_root_directory).filePath("drag_start.wav"))),
+      device_place_sound_(create_sound_effect(QDir(audio_root_directory).filePath("device_place/device_place.wav"))),
       menu_action_sound_(create_sound_effect(QDir(audio_root_directory).filePath("menu_action.wav"))),
       is_muted_(false)
 {
@@ -20,6 +21,7 @@ AudioManager::~AudioManager()
     delete click_feedback_sound_;
     delete walk_sound_;
     delete drag_start_sound_;
+    delete device_place_sound_;
     delete menu_action_sound_;
 }
 
@@ -46,6 +48,8 @@ void AudioManager::play_event_sound(const QString& event_name)
         sound_effect = walk_sound_;
     } else if (event_name == "drag_start") {
         sound_effect = drag_start_sound_;
+    } else if (event_name == "device_place") {
+        sound_effect = device_place_sound_;
     } else if (event_name == "menu_action") {
         sound_effect = menu_action_sound_;
     }

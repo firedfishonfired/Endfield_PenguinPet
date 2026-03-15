@@ -24,6 +24,7 @@ public:
     void set_behavior_state(const QString& state_name);
     bool is_enabled() const;
     void trigger_click_dialogue();
+    void trigger_place_device_dialogue();
     void update_dialogue_bubble_position();
 
 private:

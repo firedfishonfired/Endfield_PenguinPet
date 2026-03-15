@@ -67,12 +67,26 @@ void DeviceSystem::configure_idle_spawn(double probability, int cooldown_ms, int
 
 QString DeviceSystem::try_spawn_device_for_idle(const QRect& pet_geometry, const QRect& available_area)
 {
-    if (!can_spawn_for_idle()) {
+    if (!should_spawn_for_idle_now()) {
         return QString();
     }
 
+    return spawn_device_for_idle_request(pet_geometry, available_area);
+}
+
+bool DeviceSystem::should_spawn_for_idle_now()
+{
+    if (!can_spawn_for_idle()) {
+        return false;
+    }
+
     const double roll = QRandomGenerator::global()->generateDouble();
-    if (roll > idle_spawn_probability_) {
+    return roll <= idle_spawn_probability_;
+}
+
+QString DeviceSystem::spawn_device_for_idle_request(const QRect& pet_geometry, const QRect& available_area)
+{
+    if (!can_spawn_for_idle()) {
         return QString();
     }
 
