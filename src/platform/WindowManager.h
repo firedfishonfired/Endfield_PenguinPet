@@ -6,6 +6,7 @@
 #include <QTimer>
 #include <QWidget>
 
+#include "device/Device.h"
 #include "pet/PetStateMachine.h"
 
 class AnimationPlayer;
@@ -28,6 +29,7 @@ public:
 
 private:
     bool handle_idle_device_spawn();
+    void play_device_state_sound(Device::State state);
     bool play_place_device_animation();
     void finalize_pending_device_spawn_request();
     void cancel_pending_device_spawn_request();

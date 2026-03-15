@@ -28,6 +28,7 @@ private:
         OneShot
     };
 
+    void emit_current_frame();
     void advance_frame();
 
     QVector<QPixmap> frames_;

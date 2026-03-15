@@ -163,10 +163,12 @@ void DeviceVisualManager::play_animation_for_device(Device* device)
 
     if (is_one_shot_state(device->state())) {
         visual.animation_player->start_one_shot_animation(90);
+        emit device_animation_started(device->device_id(), device->state());
         return;
     }
 
     visual.animation_player->start_idle_animation(120);
+    emit device_animation_started(device->device_id(), device->state());
 }
 
 void DeviceVisualManager::update_device_life_counter(Device* device)

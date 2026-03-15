@@ -348,6 +348,9 @@ void WindowManager::setup_device_system()
             device_system_->handle_device_animation_finished(device_id);
         }
     });
+    QObject::connect(device_visual_manager_, &DeviceVisualManager::device_animation_started, &window_, [this](const QString&, Device::State state) {
+        play_device_state_sound(state);
+    });
     QObject::connect(device_visual_manager_, &DeviceVisualManager::device_clicked, &window_, [this](const QString& device_id, const QPoint& global_click_pos) {
         if (device_system_ != nullptr) {
             device_system_->handle_device_click(device_id, global_click_pos);
@@ -363,6 +366,28 @@ void WindowManager::setup_device_system()
         device_system_->update_devices(100);
     });
     device_update_timer_.start();
+}
+
+void WindowManager::play_device_state_sound(Device::State state)
+{
+    if (audio_manager_ == nullptr) {
+        return;
+    }
+
+    switch (state) {
+    case Device::State::Spawn:
+        audio_manager_->play_event_sound("device_spawn");
+        return;
+    case Device::State::Idle:
+        audio_manager_->play_event_sound("device_idle");
+        return;
+    case Device::State::Interact:
+        audio_manager_->play_event_sound("device_interact");
+        return;
+    case Device::State::Disappear:
+        audio_manager_->play_event_sound("device_disappear");
+        return;
+    }
 }
 
 void WindowManager::setup_idle_animation()

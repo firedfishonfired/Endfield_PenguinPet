@@ -34,6 +34,7 @@ protected:
 signals:
     void device_clicked(const QString& device_id, const QPoint& global_click_pos);
     void device_animation_finished(const QString& device_id);
+    void device_animation_started(const QString& device_id, Device::State state);
 
 private:
     struct DeviceVisual {

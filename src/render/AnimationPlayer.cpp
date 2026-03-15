@@ -47,7 +47,6 @@ bool AnimationPlayer::load_frames_from_directory(const QString& directory_path, 
     }
 
     current_frame_index_ = 0;
-    emit frame_changed(frames_.at(current_frame_index_));
     return true;
 }
 
@@ -58,6 +57,7 @@ void AnimationPlayer::start_idle_animation(int interval_ms)
     }
 
     playback_mode_ = PlaybackMode::Loop;
+    emit_current_frame();
     frame_timer_.start(interval_ms);
 }
 
@@ -68,12 +68,22 @@ void AnimationPlayer::start_one_shot_animation(int interval_ms)
     }
 
     playback_mode_ = PlaybackMode::OneShot;
+    emit_current_frame();
     frame_timer_.start(interval_ms);
 }
 
 void AnimationPlayer::stop()
 {
     frame_timer_.stop();
+}
+
+void AnimationPlayer::emit_current_frame()
+{
+    if (frames_.isEmpty() || current_frame_index_ < 0 || current_frame_index_ >= frames_.size()) {
+        return;
+    }
+
+    emit frame_changed(frames_.at(current_frame_index_));
 }
 
 void AnimationPlayer::advance_frame()
