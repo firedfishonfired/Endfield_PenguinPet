@@ -10,7 +10,8 @@ Device::Device(const QString& device_id,
       device_type_(device_type),
       position_(position),
       state_(State::Spawn),
-      remaining_lifetime_ms_(remaining_lifetime_ms)
+      remaining_lifetime_ms_(remaining_lifetime_ms),
+      last_interaction_timestamp_ms_(0)
 {
 }
 
@@ -49,6 +50,11 @@ bool Device::is_terminal_state() const
     return state_ == State::Disappear;
 }
 
+qint64 Device::last_interaction_timestamp_ms() const
+{
+    return last_interaction_timestamp_ms_;
+}
+
 void Device::set_position(const QPoint& position)
 {
     position_ = position;
@@ -62,4 +68,9 @@ void Device::set_state(State state)
 void Device::set_remaining_lifetime_ms(int remaining_lifetime_ms)
 {
     remaining_lifetime_ms_ = remaining_lifetime_ms;
+}
+
+void Device::set_last_interaction_timestamp_ms(qint64 timestamp_ms)
+{
+    last_interaction_timestamp_ms_ = timestamp_ms;
 }

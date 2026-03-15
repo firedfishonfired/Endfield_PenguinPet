@@ -302,6 +302,7 @@ void WindowManager::setup_device_system()
     device_system_ = new DeviceSystem(&window_);
     device_system_->configure_idle_spawn(0.35, 5000, 30);
     device_system_->set_default_device_lifetime_ms(15000);
+    device_system_->configure_device_interaction(5000, 250);
     device_visual_manager_ = new DeviceVisualManager(
         device_system_,
         resolve_devices_assets_root_directory(),
@@ -317,14 +318,29 @@ void WindowManager::setup_device_system()
             device_visual_manager_->sync_device(device_id);
         }
     });
+    QObject::connect(device_system_, &DeviceSystem::device_updated, &window_, [this](const QString& device_id) {
+        if (device_visual_manager_ != nullptr) {
+            device_visual_manager_->sync_device(device_id);
+        }
+    });
     QObject::connect(device_system_, &DeviceSystem::device_removed, &window_, [this](const QString& device_id) {
         if (device_visual_manager_ != nullptr) {
             device_visual_manager_->remove_device_visual(device_id);
         }
     });
+    QObject::connect(device_system_, &DeviceSystem::device_interaction_triggered, &window_, [this](const QString& device_id, const QPoint& global_click_pos) {
+        if (device_visual_manager_ != nullptr) {
+            device_visual_manager_->handle_device_interaction_triggered(device_id, global_click_pos);
+        }
+    });
     QObject::connect(device_visual_manager_, &DeviceVisualManager::device_animation_finished, &window_, [this](const QString& device_id) {
         if (device_system_ != nullptr) {
             device_system_->handle_device_animation_finished(device_id);
+        }
+    });
+    QObject::connect(device_visual_manager_, &DeviceVisualManager::device_clicked, &window_, [this](const QString& device_id, const QPoint& global_click_pos) {
+        if (device_system_ != nullptr) {
+            device_system_->handle_device_click(device_id, global_click_pos);
         }
     });
 

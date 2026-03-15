@@ -29,6 +29,10 @@ set(SOURCES
     src/platform/AudioManager.h
     src/render/AnimationPlayer.cpp
     src/render/AnimationPlayer.h
+    src/render/DeviceLifeRingWidget.cpp
+    src/render/DeviceLifeRingWidget.h
+    src/render/LikeParticleOverlay.cpp
+    src/render/LikeParticleOverlay.h
     src/render/DeviceVisualManager.cpp
     src/render/DeviceVisualManager.h
 )

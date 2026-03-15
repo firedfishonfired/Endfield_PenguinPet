@@ -1,5 +1,6 @@
 #include "device/DeviceSystem.h"
 
+#include <QDateTime>
 #include <QRandomGenerator>
 
 #include "device/Device.h"
@@ -11,6 +12,8 @@ DeviceSystem::DeviceSystem(QObject* parent)
       idle_spawn_cooldown_ms_(5000),
       max_active_devices_(30),
       default_device_lifetime_ms_(15000),
+      interaction_lifetime_bonus_ms_(5000),
+      interaction_click_cooldown_ms_(250),
       default_device_type_(QStringLiteral("default_device")),
       default_device_size_(72, 72)
 {
@@ -116,14 +119,31 @@ void DeviceSystem::set_default_device_lifetime_ms(int lifetime_ms)
     default_device_lifetime_ms_ = qMax(0, lifetime_ms);
 }
 
+void DeviceSystem::configure_device_interaction(int lifetime_bonus_ms, int click_cooldown_ms)
+{
+    interaction_lifetime_bonus_ms_ = qMax(0, lifetime_bonus_ms);
+    interaction_click_cooldown_ms_ = qMax(0, click_cooldown_ms);
+}
+
 bool DeviceSystem::transition_device_to_idle(const QString& device_id)
 {
     Device* device = find_device(device_id);
-    if (device == nullptr || device->state() != Device::State::Spawn) {
+    if (device == nullptr ||
+        (device->state() != Device::State::Spawn && device->state() != Device::State::Interact)) {
         return false;
     }
 
     return set_device_state(device, Device::State::Idle);
+}
+
+bool DeviceSystem::transition_device_to_interact(const QString& device_id)
+{
+    Device* device = find_device(device_id);
+    if (device == nullptr || device->state() != Device::State::Idle) {
+        return false;
+    }
+
+    return set_device_state(device, Device::State::Interact);
 }
 
 bool DeviceSystem::transition_device_to_disappear(const QString& device_id)
@@ -151,11 +171,38 @@ bool DeviceSystem::handle_device_animation_finished(const QString& device_id)
         return transition_device_to_idle(device_id);
     }
 
+    if (device->state() == Device::State::Interact) {
+        return transition_device_to_idle(device_id);
+    }
+
     if (device->state() == Device::State::Disappear) {
         return remove_device(device_id);
     }
 
     return false;
+}
+
+bool DeviceSystem::handle_device_click(const QString& device_id, const QPoint& global_click_pos)
+{
+    Device* device = find_device(device_id);
+    if (device == nullptr || device->state() != Device::State::Idle) {
+        return false;
+    }
+
+    const qint64 now_ms = QDateTime::currentMSecsSinceEpoch();
+    if (device->last_interaction_timestamp_ms() > 0 &&
+        (now_ms - device->last_interaction_timestamp_ms()) < interaction_click_cooldown_ms_) {
+        return false;
+    }
+
+    device->set_last_interaction_timestamp_ms(now_ms);
+    device->set_remaining_lifetime_ms(device->remaining_lifetime_ms() + interaction_lifetime_bonus_ms_);
+    emit device_updated(device_id);
+    const bool changed = transition_device_to_interact(device_id);
+    if (changed) {
+        emit device_interaction_triggered(device_id, global_click_pos);
+    }
+    return changed;
 }
 
 void DeviceSystem::clear()
