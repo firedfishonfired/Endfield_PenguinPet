@@ -352,6 +352,18 @@
 	"HEADERS" : 
 	[
 		[
+			"E:/ProjectStore/Desktop_pet_PG/src/device/Device.h",
+			"MU",
+			"R27GN3UPJU/moc_Device.cpp",
+			null
+		],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/device/DeviceSystem.h",
+			"MU",
+			"R27GN3UPJU/moc_DeviceSystem.cpp",
+			null
+		],
+		[
 			"E:/ProjectStore/Desktop_pet_PG/src/pet/DragController.h",
 			"MU",
 			"GPBWGNB2W6/moc_DragController.cpp",
@@ -557,6 +569,12 @@
 	"SOURCES" : 
 	[
 		[ "E:/ProjectStore/Desktop_pet_PG/src/core/main.cpp", "MU", null ],
+		[ "E:/ProjectStore/Desktop_pet_PG/src/device/Device.cpp", "MU", null ],
+		[
+			"E:/ProjectStore/Desktop_pet_PG/src/device/DeviceSystem.cpp",
+			"MU",
+			null
+		],
 		[
 			"E:/ProjectStore/Desktop_pet_PG/src/pet/DragController.cpp",
 			"MU",

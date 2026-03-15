@@ -10,6 +10,7 @@
 #include <Qt>
 #include <QAction>
 
+#include "device/DeviceSystem.h"
 #include "platform/AudioManager.h"
 #include "platform/DialogueBubbleManager.h"
 #include "pet/DragController.h"
@@ -21,6 +22,7 @@ WindowManager::WindowManager()
       drag_controller_(nullptr),
       animation_player_(nullptr),
       audio_manager_(nullptr),
+      device_system_(nullptr),
       dialogue_bubble_manager_(nullptr),
       state_machine_(nullptr),
       current_walk_direction_(PetStateMachine::WalkDirection::Right),
@@ -67,6 +69,7 @@ WindowManager::WindowManager()
     setup_context_menu();
     audio_manager_ = new AudioManager(resolve_audio_root_directory(), &window_);
     audio_manager_->set_muted(is_muted_);
+    setup_device_system();
     setup_dialogue_system();
     setup_idle_animation();
     setup_behavior();
@@ -82,6 +85,9 @@ WindowManager::~WindowManager()
 
     delete audio_manager_;
     audio_manager_ = nullptr;
+
+    delete device_system_;
+    device_system_ = nullptr;
 
     delete dialogue_bubble_manager_;
     dialogue_bubble_manager_ = nullptr;
@@ -284,6 +290,11 @@ void WindowManager::setup_dialogue_system()
     dialogue_bubble_manager_->set_enabled(is_dialog_visible_);
     dialogue_bubble_manager_->set_behavior_state("idle");
     dialogue_bubble_manager_->load_dialogue_config(resolve_dialogue_config_path());
+}
+
+void WindowManager::setup_device_system()
+{
+    device_system_ = new DeviceSystem(&window_);
 }
 
 void WindowManager::setup_idle_animation()

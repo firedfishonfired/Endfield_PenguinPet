@@ -1,5 +1,7 @@
 E:\ProjectStore\Desktop_pet_PG\build\desktop_pet_autogen\mocs_compilation_Debug.cpp;E:\ProjectStore\Desktop_pet_PG\build\desktop_pet.dir\Debug\mocs_compilation_Debug.obj
 E:\ProjectStore\Desktop_pet_PG\src\core\main.cpp;E:\ProjectStore\Desktop_pet_PG\build\desktop_pet.dir\Debug\main.obj
+E:\ProjectStore\Desktop_pet_PG\src\device\Device.cpp;E:\ProjectStore\Desktop_pet_PG\build\desktop_pet.dir\Debug\Device.obj
+E:\ProjectStore\Desktop_pet_PG\src\device\DeviceSystem.cpp;E:\ProjectStore\Desktop_pet_PG\build\desktop_pet.dir\Debug\DeviceSystem.obj
 E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.cpp;E:\ProjectStore\Desktop_pet_PG\build\desktop_pet.dir\Debug\DragController.obj
 E:\ProjectStore\Desktop_pet_PG\src\pet\PetStateMachine.cpp;E:\ProjectStore\Desktop_pet_PG\build\desktop_pet.dir\Debug\PetStateMachine.obj
 E:\ProjectStore\Desktop_pet_PG\src\platform\WindowManager.cpp;E:\ProjectStore\Desktop_pet_PG\build\desktop_pet.dir\Debug\WindowManager.obj

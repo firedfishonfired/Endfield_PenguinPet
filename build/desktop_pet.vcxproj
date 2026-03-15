@@ -518,6 +518,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\core\main.cpp" />
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\device\Device.cpp" />
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\device\Device.h" />
+    <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\device\DeviceSystem.cpp" />
+    <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\device\DeviceSystem.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.cpp" />
     <ClInclude Include="E:\ProjectStore\Desktop_pet_PG\src\pet\DragController.h" />
     <ClCompile Include="E:\ProjectStore\Desktop_pet_PG\src\pet\PetStateMachine.cpp" />

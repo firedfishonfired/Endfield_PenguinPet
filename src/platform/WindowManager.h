@@ -9,6 +9,7 @@
 
 class AnimationPlayer;
 class AudioManager;
+class DeviceSystem;
 class DialogueBubbleManager;
 class DragController;
 class QLabel;
@@ -38,6 +39,7 @@ private:
     void quit_application();
     void refresh_context_menu_labels();
     void setup_dialogue_system();
+    void setup_device_system();
     void setup_idle_animation();
     void setup_behavior();
     void play_animation_for_state(PetStateMachine::State state);
@@ -51,6 +53,7 @@ private:
     DragController* drag_controller_;
     AnimationPlayer* animation_player_;
     AudioManager* audio_manager_;
+    DeviceSystem* device_system_;
     DialogueBubbleManager* dialogue_bubble_manager_;
     PetStateMachine* state_machine_;
     PetStateMachine::WalkDirection current_walk_direction_;

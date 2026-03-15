@@ -13,6 +13,10 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets Multimedia)
 
 set(SOURCES
     src/core/main.cpp
+    src/device/Device.cpp
+    src/device/Device.h
+    src/device/DeviceSystem.cpp
+    src/device/DeviceSystem.h
     src/pet/DragController.cpp
     src/pet/DragController.h
     src/pet/PetStateMachine.cpp
