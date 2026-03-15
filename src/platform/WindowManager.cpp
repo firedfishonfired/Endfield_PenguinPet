@@ -295,7 +295,7 @@ void WindowManager::setup_dialogue_system()
 void WindowManager::setup_device_system()
 {
     device_system_ = new DeviceSystem(&window_);
-    device_system_->configure_idle_spawn(0.35, 5000, 1);
+    device_system_->configure_idle_spawn(0.35, 5000, 30);
 }
 
 void WindowManager::setup_idle_animation()

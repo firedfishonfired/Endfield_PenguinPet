@@ -9,7 +9,7 @@ DeviceSystem::DeviceSystem(QObject* parent)
       next_device_index_(1),
       idle_spawn_probability_(0.35),
       idle_spawn_cooldown_ms_(5000),
-      max_active_devices_(1),
+      max_active_devices_(30),
       default_device_lifetime_ms_(15000),
       default_device_type_(QStringLiteral("default_device")),
       default_device_size_(72, 72)
