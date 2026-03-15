@@ -29,6 +29,8 @@ public:
     QPoint position() const;
     State state() const;
     int remaining_lifetime_ms() const;
+    bool is_lifetime_active() const;
+    bool is_terminal_state() const;
 
     void set_position(const QPoint& position);
     void set_state(State state);

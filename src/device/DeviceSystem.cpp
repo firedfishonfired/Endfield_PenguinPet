@@ -29,6 +29,7 @@ QString DeviceSystem::create_device(const QString& device_type,
     Device* device = new Device(device_id, device_type, position, initial_lifetime_ms, this);
     devices_.insert(device_id, device);
     emit device_added(device_id);
+    emit device_state_changed(device_id);
     return device_id;
 }
 
@@ -79,6 +80,84 @@ QString DeviceSystem::try_spawn_device_for_idle(const QRect& pet_geometry, const
     return device_id;
 }
 
+void DeviceSystem::update_devices(int delta_ms)
+{
+    const QList<Device*> active_devices = devices();
+    const int safe_delta_ms = qMax(0, delta_ms);
+
+    for (Device* device : active_devices) {
+        if (device == nullptr) {
+            continue;
+        }
+
+        if (device->state() == Device::State::Spawn ||
+            device->state() == Device::State::Disappear) {
+            continue;
+        }
+
+        if (!device->is_lifetime_active()) {
+            continue;
+        }
+
+        const int remaining_lifetime_ms = qMax(0, device->remaining_lifetime_ms() - safe_delta_ms);
+        if (remaining_lifetime_ms != device->remaining_lifetime_ms()) {
+            device->set_remaining_lifetime_ms(remaining_lifetime_ms);
+            emit device_updated(device->device_id());
+        }
+
+        if (remaining_lifetime_ms <= 0) {
+            transition_device_to_disappear(device->device_id());
+        }
+    }
+}
+
+void DeviceSystem::set_default_device_lifetime_ms(int lifetime_ms)
+{
+    default_device_lifetime_ms_ = qMax(0, lifetime_ms);
+}
+
+bool DeviceSystem::transition_device_to_idle(const QString& device_id)
+{
+    Device* device = find_device(device_id);
+    if (device == nullptr || device->state() != Device::State::Spawn) {
+        return false;
+    }
+
+    return set_device_state(device, Device::State::Idle);
+}
+
+bool DeviceSystem::transition_device_to_disappear(const QString& device_id)
+{
+    Device* device = find_device(device_id);
+    if (device == nullptr || device->is_terminal_state()) {
+        return false;
+    }
+
+    const bool changed = set_device_state(device, Device::State::Disappear);
+    if (changed) {
+        emit device_expired(device_id);
+    }
+    return changed;
+}
+
+bool DeviceSystem::handle_device_animation_finished(const QString& device_id)
+{
+    Device* device = find_device(device_id);
+    if (device == nullptr) {
+        return false;
+    }
+
+    if (device->state() == Device::State::Spawn) {
+        return transition_device_to_idle(device_id);
+    }
+
+    if (device->state() == Device::State::Disappear) {
+        return remove_device(device_id);
+    }
+
+    return false;
+}
+
 void DeviceSystem::clear()
 {
     const QList<QString> device_ids = devices_.keys();
@@ -111,21 +190,25 @@ bool DeviceSystem::can_spawn_for_idle() const
 
 QPoint DeviceSystem::compute_idle_spawn_position(const QRect& pet_geometry, const QRect& available_area) const
 {
-    const int spacing = 12;
-    const int vertical_offset = qMax(0, (pet_geometry.height() - default_device_size_.height()) / 2);
+    const int spacing = 4;
+    const int grounded_y = qBound(
+        available_area.top() + default_device_size_.height() - 1,
+        pet_geometry.bottom(),
+        available_area.bottom());
+    const int grounded_top = grounded_y - default_device_size_.height() + 1;
 
     QPoint right_position(
-        pet_geometry.right() + spacing,
-        pet_geometry.top() + vertical_offset);
-    QRect right_rect(right_position, default_device_size_);
+        pet_geometry.right() + 1 + spacing,
+        grounded_y);
+    QRect right_rect(QPoint(right_position.x(), grounded_top), default_device_size_);
     if (available_area.contains(right_rect)) {
         return right_position;
     }
 
     QPoint left_position(
         pet_geometry.left() - default_device_size_.width() - spacing,
-        pet_geometry.top() + vertical_offset);
-    QRect left_rect(left_position, default_device_size_);
+        grounded_y);
+    QRect left_rect(QPoint(left_position.x(), grounded_top), default_device_size_);
     if (available_area.contains(left_rect)) {
         return left_position;
     }
@@ -134,9 +217,17 @@ QPoint DeviceSystem::compute_idle_spawn_position(const QRect& pet_geometry, cons
         available_area.left(),
         right_position.x(),
         available_area.right() - default_device_size_.width());
-    const int clamped_y = qBound(
-        available_area.top(),
-        pet_geometry.top() + vertical_offset,
-        available_area.bottom() - default_device_size_.height());
-    return QPoint(clamped_x, clamped_y);
+    return QPoint(clamped_x, grounded_y);
+}
+
+bool DeviceSystem::set_device_state(Device* device, Device::State state)
+{
+    if (device == nullptr || device->state() == state) {
+        return false;
+    }
+
+    device->set_state(state);
+    emit device_state_changed(device->device_id());
+    emit device_updated(device->device_id());
+    return true;
 }

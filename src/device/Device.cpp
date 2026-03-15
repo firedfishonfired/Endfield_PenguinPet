@@ -39,6 +39,16 @@ int Device::remaining_lifetime_ms() const
     return remaining_lifetime_ms_;
 }
 
+bool Device::is_lifetime_active() const
+{
+    return state_ == State::Idle || state_ == State::Interact;
+}
+
+bool Device::is_terminal_state() const
+{
+    return state_ == State::Disappear;
+}
+
 void Device::set_position(const QPoint& position)
 {
     position_ = position;

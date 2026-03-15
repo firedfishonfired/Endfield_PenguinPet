@@ -16,6 +16,7 @@
 #include "pet/DragController.h"
 #include "pet/PetStateMachine.h"
 #include "render/AnimationPlayer.h"
+#include "render/DeviceVisualManager.h"
 
 WindowManager::WindowManager()
     : sprite_label_(nullptr),
@@ -23,6 +24,7 @@ WindowManager::WindowManager()
       animation_player_(nullptr),
       audio_manager_(nullptr),
       device_system_(nullptr),
+      device_visual_manager_(nullptr),
       dialogue_bubble_manager_(nullptr),
       state_machine_(nullptr),
       current_walk_direction_(PetStateMachine::WalkDirection::Right),
@@ -85,6 +87,9 @@ WindowManager::~WindowManager()
 
     delete audio_manager_;
     audio_manager_ = nullptr;
+
+    delete device_visual_manager_;
+    device_visual_manager_ = nullptr;
 
     delete device_system_;
     device_system_ = nullptr;
@@ -296,6 +301,42 @@ void WindowManager::setup_device_system()
 {
     device_system_ = new DeviceSystem(&window_);
     device_system_->configure_idle_spawn(0.35, 5000, 30);
+    device_system_->set_default_device_lifetime_ms(15000);
+    device_visual_manager_ = new DeviceVisualManager(
+        device_system_,
+        resolve_devices_assets_root_directory(),
+        &window_);
+
+    QObject::connect(device_system_, &DeviceSystem::device_added, &window_, [this](const QString& device_id) {
+        if (device_visual_manager_ != nullptr) {
+            device_visual_manager_->sync_device(device_id);
+        }
+    });
+    QObject::connect(device_system_, &DeviceSystem::device_state_changed, &window_, [this](const QString& device_id) {
+        if (device_visual_manager_ != nullptr) {
+            device_visual_manager_->sync_device(device_id);
+        }
+    });
+    QObject::connect(device_system_, &DeviceSystem::device_removed, &window_, [this](const QString& device_id) {
+        if (device_visual_manager_ != nullptr) {
+            device_visual_manager_->remove_device_visual(device_id);
+        }
+    });
+    QObject::connect(device_visual_manager_, &DeviceVisualManager::device_animation_finished, &window_, [this](const QString& device_id) {
+        if (device_system_ != nullptr) {
+            device_system_->handle_device_animation_finished(device_id);
+        }
+    });
+
+    device_update_timer_.setInterval(100);
+    QObject::connect(&device_update_timer_, &QTimer::timeout, &window_, [this]() {
+        if (device_system_ == nullptr) {
+            return;
+        }
+
+        device_system_->update_devices(100);
+    });
+    device_update_timer_.start();
 }
 
 void WindowManager::setup_idle_animation()
@@ -459,6 +500,27 @@ QString WindowManager::resolve_assets_root_directory() const
     }
 
     const QString fallback_two = QDir::cleanPath(app_directory + "/../../assets/testCharacterPNG");
+    if (QDir(fallback_two).exists()) {
+        return fallback_two;
+    }
+
+    return default_root;
+}
+
+QString WindowManager::resolve_devices_assets_root_directory() const
+{
+    const QString default_root = QString::fromUtf8(PROJECT_ROOT_DIR) + "/assets/devices";
+    if (QDir(default_root).exists()) {
+        return default_root;
+    }
+
+    const QString app_directory = QCoreApplication::applicationDirPath();
+    const QString fallback_one = QDir::cleanPath(app_directory + "/../assets/devices");
+    if (QDir(fallback_one).exists()) {
+        return fallback_one;
+    }
+
+    const QString fallback_two = QDir::cleanPath(app_directory + "/../../assets/devices");
     if (QDir(fallback_two).exists()) {
         return fallback_two;
     }

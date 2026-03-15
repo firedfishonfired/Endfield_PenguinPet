@@ -29,6 +29,8 @@ set(SOURCES
     src/platform/AudioManager.h
     src/render/AnimationPlayer.cpp
     src/render/AnimationPlayer.h
+    src/render/DeviceVisualManager.cpp
+    src/render/DeviceVisualManager.h
 )
 
 add_executable(desktop_pet ${SOURCES})

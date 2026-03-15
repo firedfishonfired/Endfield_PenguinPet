@@ -10,7 +10,7 @@
 #include <QSize>
 #include <QString>
 
-class Device;
+#include "device/Device.h"
 
 class DeviceSystem : public QObject
 {
@@ -29,10 +29,17 @@ public:
     void clear();
     void configure_idle_spawn(double probability, int cooldown_ms, int max_active_devices);
     QString try_spawn_device_for_idle(const QRect& pet_geometry, const QRect& available_area);
+    void update_devices(int delta_ms);
+    void set_default_device_lifetime_ms(int lifetime_ms);
+    bool transition_device_to_idle(const QString& device_id);
+    bool transition_device_to_disappear(const QString& device_id);
+    bool handle_device_animation_finished(const QString& device_id);
 
 signals:
     void device_added(const QString& device_id);
     void device_spawned(const QString& device_id);
+    void device_state_changed(const QString& device_id);
+    void device_expired(const QString& device_id);
     void device_updated(const QString& device_id);
     void device_removed(const QString& device_id);
 
@@ -40,6 +47,7 @@ private:
     QString generate_device_id();
     bool can_spawn_for_idle() const;
     QPoint compute_idle_spawn_position(const QRect& pet_geometry, const QRect& available_area) const;
+    bool set_device_state(Device* device, Device::State state);
 
     QHash<QString, Device*> devices_;
     int next_device_index_;

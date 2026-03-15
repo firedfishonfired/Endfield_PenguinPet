@@ -3,6 +3,7 @@
 
 #include <QPoint>
 #include <QString>
+#include <QTimer>
 #include <QWidget>
 
 #include "pet/PetStateMachine.h"
@@ -10,6 +11,7 @@
 class AnimationPlayer;
 class AudioManager;
 class DeviceSystem;
+class DeviceVisualManager;
 class DialogueBubbleManager;
 class DragController;
 class QLabel;
@@ -45,6 +47,7 @@ private:
     void play_animation_for_state(PetStateMachine::State state);
     void apply_walk_step(const QPoint& delta);
     QString resolve_assets_root_directory() const;
+    QString resolve_devices_assets_root_directory() const;
     QString resolve_audio_root_directory() const;
     QString resolve_dialogue_config_path() const;
 
@@ -54,10 +57,12 @@ private:
     AnimationPlayer* animation_player_;
     AudioManager* audio_manager_;
     DeviceSystem* device_system_;
+    DeviceVisualManager* device_visual_manager_;
     DialogueBubbleManager* dialogue_bubble_manager_;
     PetStateMachine* state_machine_;
     PetStateMachine::WalkDirection current_walk_direction_;
     QString assets_root_directory_;
+    QTimer device_update_timer_;
     bool is_click_animation_playing_;
     bool is_drag_animation_playing_;
     bool is_muted_;
