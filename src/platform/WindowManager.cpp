@@ -295,6 +295,7 @@ void WindowManager::setup_dialogue_system()
 void WindowManager::setup_device_system()
 {
     device_system_ = new DeviceSystem(&window_);
+    device_system_->configure_idle_spawn(0.35, 5000, 1);
 }
 
 void WindowManager::setup_idle_animation()
@@ -344,6 +345,13 @@ void WindowManager::setup_behavior()
             !is_drag_animation_playing_ &&
             (drag_controller_ == nullptr || !drag_controller_->is_dragging())) {
             audio_manager_->play_event_sound("walk");
+        }
+        if (state == PetStateMachine::State::Idle && device_system_ != nullptr) {
+            QScreen* screen = window_.screen();
+            const QRect available_area = screen != nullptr
+                ? screen->availableGeometry()
+                : QRect(window_.pos(), window_.size());
+            device_system_->try_spawn_device_for_idle(window_.geometry(), available_area);
         }
         play_animation_for_state(state);
     });
