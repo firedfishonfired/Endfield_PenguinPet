@@ -1,4 +1,4 @@
-# Desktop Pet
+# Arknights: Endfield Desktop Pet
 
 A lightweight desktop pet application.
 
